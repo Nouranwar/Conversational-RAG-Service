@@ -2,10 +2,11 @@ from fastapi import FastAPI, APIRouter, Depends, UploadFile, status
 from fastapi.responses import JSONResponse
 import os
 from helpers.config import get_settings, Settings
-from controllers import DataController, ProjectController
+from controllers import DataController, ProjectController, ProcessController
 import aiofiles
 from models import ResponseSignal
 import logging
+from schemes.data import ProcessRequest
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -15,6 +16,7 @@ data_router = APIRouter(
 )
 
 
+# endpoint to upload a file for a specific project
 @data_router.post("/upload/{project_id}")
 async def upload_data(
     project_id: str, file: UploadFile, app_settings: Settings = Depends(get_settings)
@@ -51,3 +53,29 @@ async def upload_data(
     return JSONResponse(
         content={"signal": ResponseSignal.FILE_UPLOAD_SUCCESS.value, "file_id": file_id}
     )
+
+
+# endpoint to process the uploaded file for a specific project
+@data_router.post("/process/{project_id}")
+async def process_data(project_id: str, Process_request: ProcessRequest):
+
+    file_id = Process_request.file_id
+    chunk_size = Process_request.chunk_size
+    overlap_size = Process_request.overlap
+
+    process_controller = ProcessController(project_id=project_id)
+
+    file_content = process_controller.get_file_content(file_id=file_id)
+
+    file_chunks = process_controller.process_file_content(
+        file_content=file_content,
+        chunk_size=chunk_size,
+        overlap_size=overlap_size,
+    )
+
+    if file_chunks is None:
+        return JSONResponse(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            content={"signal": ResponseSignal.PROCESSING_FAILED.value},
+        )
+    return file_chunks
