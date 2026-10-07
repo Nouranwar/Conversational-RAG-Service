@@ -6,7 +6,7 @@ from controllers import DataController, ProjectController, ProcessController
 import aiofiles
 from models import ResponseSignal
 import logging
-from schemes.data import ProcessRequest
+from routes.schemes.data import ProcessRequest
 
 logger = logging.getLogger("uvicorn.error")
 
