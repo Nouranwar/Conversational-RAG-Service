@@ -27,8 +27,9 @@ async def upload_data(
     file: UploadFile,
     app_settings: Settings = Depends(get_settings),
 ):
+
     # get the project
-    project_model = ProjectModel(db_client=Request.app.db_client)
+    project_model = await ProjectModel.create_instance(db_client=Request.app.db_client)
     # get the project or create one if it doesn't exist
     project = await project_model.get_project_or_create_one(project_id=project_id)
 
@@ -81,7 +82,7 @@ async def process_data(
     overlap_size = Process_request.overlap
     do_reset = Process_request.do_reset
 
-    project_model = ProjectModel(db_client=Request.app.db_client)
+    project_model = await ProjectModel.create_instance(db_client=Request.app.db_client)
     project = await project_model.get_project_or_create_one(project_id=project_id)
 
     process_controller = ProcessController(project_id=project_id)
@@ -109,7 +110,9 @@ async def process_data(
         for i, chunk in enumerate(file_chunks)
     ]
 
-    chunk_model = ChunkModel(db_client=Request.app.db_client)
+    chunk_model = await ChunkModel.create_instance(
+        db_client=Request.app.db_client,
+    )
 
     if do_reset == True:
         await chunk_model.delete_chunk_by_project_id(project_id=project.id)

@@ -16,3 +16,14 @@ class Project(BaseModel):
 
     class Config:
         arbitrary_types_allowed = True  # Allow ObjectId type
+
+    # create indexes for the project collection
+    @classmethod
+    def get_indexes(cls):
+        return [
+            {
+                "key": [("project_id", 1)],
+                "name": "project_id_index",
+                "unique": True,
+            }
+        ]
