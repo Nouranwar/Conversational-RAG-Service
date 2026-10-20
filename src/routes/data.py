@@ -72,6 +72,7 @@ async def upload_data(
         file_name=file_id,
         file_size=os.path.getsize(file_path),
     )
+
     file_record = await file_model.create_file(file=file_resource)
 
     return JSONResponse(
@@ -98,30 +99,42 @@ async def process_data(
     project_model = await ProjectModel.create_instance(db_client=Request.app.db_client)
     project = await project_model.get_project_or_create_one(project_id=project_id)
 
+    # get all files in the project or only the file specified in the request
+    file_model = await FileModel.create_instance(db_client=Request.app.db_client)
+
+    project_files_ids = {}
+
+    if Process_request.file_id:
+        file_recod = await file_model.get_file_record(
+            file_project_id=project.id, file_name=Process_request.file_id
+        )
+        if file_recod is None:
+            return JSONResponse(
+                status_code=status.HTTP_404_NOT_FOUND,
+                content={"signal": ResponseSignal.FILE_NOT_FOUND.value},
+            )
+        project_files_ids = {
+            file_recod.id: file_recod.file_name,
+        }
+
+    else:
+
+        project_files = await file_model.get_all_project_files(
+            file_project_id=project.id, file_type=FileTypeEnum.FILE.value
+        )
+
+        project_files_ids = {record.id: record.file_name for record in project_files}
+
+    if len(project_files_ids) == 0:
+        return JSONResponse(
+            status_code=status.HTTP_404_NOT_FOUND,
+            content={"signal": ResponseSignal.FILE_NOT_FOUND.value},
+        )
+
     process_controller = ProcessController(project_id=project_id)
 
-    file_content = process_controller.get_file_content(file_id=file_id)
-
-    file_chunks = process_controller.process_file_content(
-        file_content=file_content,
-        chunk_size=chunk_size,
-        overlap_size=overlap_size,
-    )
-
-    if file_chunks is None or len(file_chunks) == 0:
-        return JSONResponse(
-            status_code=status.HTTP_400_BAD_REQUEST,
-            content={"signal": ResponseSignal.PROCESSING_FAILED.value},
-        )
-    file_chunks_records = [
-        DataChunk(
-            chunk_text=chunk.page_content,
-            chunk_metadata=chunk.metadata,
-            chunk_order=i + 1,
-            chunk_project_id=project.id,
-        )
-        for i, chunk in enumerate(file_chunks)
-    ]
+    no_records = 0
+    no_fles = 0
 
     chunk_model = await ChunkModel.create_instance(
         db_client=Request.app.db_client,
@@ -130,10 +143,43 @@ async def process_data(
     if do_reset == True:
         await chunk_model.delete_chunk_by_project_id(project_id=project.id)
 
-    no_records = await chunk_model.insert_many_chunks(chunks=file_chunks_records)
+    for _id, file_id in project_files_ids.items():
+        file_content = process_controller.get_file_content(file_id=file_id)
+
+        if file_content is None:
+            logger.error(f"Error while processing file: {file_id}")
+            continue
+
+        file_chunks = process_controller.process_file_content(
+            file_content=file_content,
+            chunk_size=chunk_size,
+            overlap_size=overlap_size,
+        )
+
+        if file_chunks is None or len(file_chunks) == 0:
+            return JSONResponse(
+                status_code=status.HTTP_400_BAD_REQUEST,
+                content={"signal": ResponseSignal.PROCESSING_FAILED.value},
+            )
+
+        file_chunks_records = [
+            DataChunk(
+                chunk_text=chunk.page_content,
+                chunk_metadata=chunk.metadata,
+                chunk_order=i + 1,
+                chunk_project_id=project.id,
+                chunk_file_id=_id,
+            )
+            for i, chunk in enumerate(file_chunks)
+        ]
+
+        no_records += await chunk_model.insert_many_chunks(chunks=file_chunks_records)
+        no_fles += 1
+
     return JSONResponse(
         content={
-            "signal": ResponseSignal.PROCESSING_SUCCESS.value,
-            "no_records": no_records,
+            "Signal": ResponseSignal.PROCESSING_SUCCESS.value,
+            "Inserted chunks": no_records,
+            "Processed files": no_fles,
         }
     )

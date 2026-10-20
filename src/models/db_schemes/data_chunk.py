@@ -11,6 +11,7 @@ class DataChunk(BaseModel):
     chunk_metadata: dict  # Metadata associated with the data chunk
     chunk_order: int = Field(..., gt=0)  # The order of the chunk in the original file
     chunk_project_id: ObjectId  # The project ID associated with the chunk
+    chunk_file_id: ObjectId  # The file ID associated with the chunk
 
     class Config:
         arbitrary_types_allowed = True  # Allow ObjectId type

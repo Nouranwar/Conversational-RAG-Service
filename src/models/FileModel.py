@@ -34,14 +34,36 @@ class FileModel(BaseDataModel):
         file.id = result.inserted_id
         return file
 
-    async def get_all_project_files(self, file_project_id: str):
-        result = self.collection.find(
+    async def get_all_project_files(
+        self,
+        file_project_id: str,
+        file_type: str,
+    ):
+        result = await self.collection.find(
             {
                 "file_project_id": (
                     ObjectId(file_project_id)
                     if isinstance(file_project_id, str)
                     else file_project_id
-                )
+                ),
+                "file_type": file_type,
+            }
+        ).to_list(length=None)
+        if result:
+            return [File(**result) for result in result]
+        return None
+
+    async def get_file_record(self, file_project_id: str, file_name: str):
+        result = await self.collection.find_one(
+            {
+                "file_project_id": (
+                    ObjectId(file_project_id)
+                    if isinstance(file_project_id, str)
+                    else file_project_id
+                ),
+                "file_name": file_name,
             }
         )
-        return await result.to_list(length=None)
+        if result:
+            return File(**result)
+        return None
