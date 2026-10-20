@@ -15,9 +15,8 @@ class Project(BaseModel):
         return value
 
     class Config:
-        arbitrary_types_allowed = True  # Allow ObjectId type
+        arbitrary_types_allowed = True
 
-    # create indexes for the project collection
     @classmethod
     def get_indexes(cls):
         return [

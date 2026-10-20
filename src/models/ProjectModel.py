@@ -7,7 +7,7 @@ from .enums.DataBaseEnum import DataBaseEnum
 class ProjectModel(BaseDataModel):
     def __init__(self, db_client: object):
         super().__init__(db_client)
-        self.collectin = self.db_client[DataBaseEnum.Collection_PROJECTS_NAME.value]
+        self.collectin = self.db_client[DataBaseEnum.Collection_PROJECT_NAME.value]
 
     @classmethod
     async def create_instance(cls, db_client: object):
@@ -17,8 +17,8 @@ class ProjectModel(BaseDataModel):
 
     async def init_collection(self):
         all_collections = await self.db_client.list_collection_names()
-        if DataBaseEnum.Collection_PROJECTS_NAME.value not in all_collections:
-            self.collectin = self.db_client[DataBaseEnum.Collection_PROJECTS_NAME.value]
+        if DataBaseEnum.Collection_PROJECT_NAME.value not in all_collections:
+            self.collectin = self.db_client[DataBaseEnum.Collection_PROJECT_NAME.value]
             indexes = Project.get_indexes()
             for index in indexes:
                 await self.collectin.create_index(
@@ -32,7 +32,7 @@ class ProjectModel(BaseDataModel):
         result = await self.collectin.insert_one(
             project.model_dump(by_alias=True, exclude_unset=True)
         )
-        project._id = result.inserted_id
+        project.id = result.inserted_id
 
         return project
 

@@ -1,6 +1,5 @@
-from fastapi import FastAPI, APIRouter, Depends, UploadFile, status, Request
+from fastapi import APIRouter, Depends, UploadFile, status, Request
 from fastapi.responses import JSONResponse
-import os
 from helpers.config import get_settings, Settings
 from controllers import DataController, ProjectController, ProcessController
 import aiofiles
@@ -9,7 +8,10 @@ import logging
 from routes.schemes.data import ProcessRequest
 from models.ProjectModel import ProjectModel
 from models.ChunkModel import ChunkModel
-from models.db_schemes import DataChunk
+from models.db_schemes import DataChunk, File
+from models.FileModel import FileModel
+from models.enums.FileTypeEnum import FileTypeEnum
+import os
 
 logger = logging.getLogger("uvicorn.error")
 
@@ -61,10 +63,21 @@ async def upload_data(
             content={"signal": ResponseSignal.FILE_UPLOAD_FAILED.value},
         )
 
+    # store the file in the database
+    file_model = await FileModel.create_instance(db_client=Request.app.db_client)
+
+    file_resource = File(
+        file_project_id=project.id,
+        file_type=FileTypeEnum.FILE.value,
+        file_name=file_id,
+        file_size=os.path.getsize(file_path),
+    )
+    file_record = await file_model.create_file(file=file_resource)
+
     return JSONResponse(
         content={
             "signal": ResponseSignal.FILE_UPLOAD_SUCCESS.value,
-            "file_id": file_id,
+            "file_id": str(file_record.id),
         }
     )
 
