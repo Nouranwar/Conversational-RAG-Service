@@ -31,9 +31,9 @@ class Settings(BaseSettings):
 
     # ==================== Vector DB Config ====================
 
-    VECTOR_DB_BACKEND = str
-    VECTOR_DB_PATH = str
-    VECTOR_DB_DISTANCE_METHOD = str = None
+    VECTOR_DB_BACKEND: str
+    VECTOR_DB_PATH: str
+    VECTOR_DB_DISTANCE_METHOD: str | None = None
 
     class Config:
         env_file = ".env"

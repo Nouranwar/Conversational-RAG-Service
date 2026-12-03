@@ -2,6 +2,7 @@ from qdrant_client import QdrantClient, models
 from ..VectorDBInterface import VectorDBInterface
 from ..VectorDBEnums import DistanceMehodEnums
 import logging
+import uuid
 from typing import List
 
 
@@ -77,8 +78,9 @@ class QdrantDBProvider(VectorDBInterface):
         try:
             _ = self.client.upsert(
                 collection_name=collection_name,
-                records=[
+                points=[
                     models.PointStruct(
+                        id=record_id or str(uuid.uuid4()),
                         vector=vector,
                         payload={
                             "text": text,
@@ -113,9 +115,11 @@ class QdrantDBProvider(VectorDBInterface):
             batch_texts = texts[i:batch_end]
             batch_vectors = vectors[i:batch_end]
             batch_metadatas = metadatas[i:batch_end]
+            batch_ids = record_ids[i:batch_end]
 
             batch_records = [
                 models.PointStruct(
+                    id=batch_ids[x] or str(uuid.uuid4()),
                     vector=batch_vectors[x],
                     payload={
                         "text": batch_texts[x],
@@ -127,7 +131,7 @@ class QdrantDBProvider(VectorDBInterface):
             try:
                 _ = self.client.upsert(
                     collection_name=collection_name,
-                    records=batch_records,
+                    points=batch_records,
                 )
             except Exception as e:
                 self.logger.error(f"Error: {e}")
@@ -140,8 +144,9 @@ class QdrantDBProvider(VectorDBInterface):
         vector: list,
         limit: int = 10,
     ):
-        return self.client.search(
+        return self.client.query_points(
             collection_name=collection_name,
-            query_vector=vector,
+            query=vector,
             limit=limit,
-        )
+            with_payload=True,
+        ).points

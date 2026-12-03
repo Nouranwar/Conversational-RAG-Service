@@ -8,7 +8,7 @@ class LLMFactory:
         self.config = config
 
     def create(self, provider: str):
-        if provider == LLMEnums.COHERE.value:
+        if provider.lower() == LLMEnums.COHERE.value:
             return CohereProvider(
                 api_key=self.config.COHERE_API_KEY,
                 default_input_max_tokens=self.config.DEFAULT_INPUT_MAX_TOKENS,

@@ -23,7 +23,7 @@ class CohereProvider(LLMinterface):
         self.generation_model_id = None
         self.embedding_size = None
 
-        self.client = cohere.Client(api_key=self.api_key)
+        self.client = cohere.ClientV2(api_key=self.api_key)
 
         self.loggere = logging.getLogger(__name__)
 
@@ -57,18 +57,30 @@ class CohereProvider(LLMinterface):
         )
         temperature = self.default_temperature if temperature is None else temperature
 
+        # ClientV2 takes a single `messages` list: history first, then the new user turn
+        messages = list(chat_history or [])
+        messages.append(self.construct_prompt(prompt=prompt, role=CoHereEnums.USER.value))
+
         response = self.client.chat(
             model=self.generation_model_id,
-            chat_history=chat_history,
-            message=self.process_text(prompt),
+            messages=messages,
             temperature=temperature,
             max_tokens=max_output_tokens,
         )
 
-        if not response or not response.text:
-            self.loggere.error("No response from Cohere")
+        response_text = None
+
+        for content_item in response.message.content:
+            if content_item.type == "text":
+                response_text = content_item.text
+                break
+        if not response_text:
+            self.loggere.error(
+                "No text response from Cohere. Finish reason: %s",
+                response.finish_reason
+            )
             return None
-        return response.text
+        return response_text.strip()
 
     def embed_text(self, text: str, document_type: str):
         if not self.client:
@@ -80,15 +92,16 @@ class CohereProvider(LLMinterface):
             return None
 
         input_type = (
-            CoHereEnums.DOCUMENT
-            if document_type == DocumentTypeEnums.DOCUMENT
-            else CoHereEnums.QUERY
+            CoHereEnums.DOCUMENT.value
+            if document_type in (DocumentTypeEnums.DOCUMENT, DocumentTypeEnums.DOCUMENT.value)
+            else CoHereEnums.QUERY.value
         )
 
         response = self.client.embed(
             model=self.embedding_model_id,
             texts=[self.process_text(text)],
             input_type=input_type,
+            output_dimension=self.embedding_size,
             embedding_types=["float"],
         )
 
@@ -101,5 +114,5 @@ class CohereProvider(LLMinterface):
     def construct_prompt(self, prompt: str, role: str):
         return {
             "role": role,
-            "text": self.process_text(prompt),
+            "content": self.process_text(prompt),
         }
