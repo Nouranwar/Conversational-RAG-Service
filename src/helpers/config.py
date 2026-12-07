@@ -25,9 +25,28 @@ class Settings(BaseSettings):
 
     EMBEDDING_MODEL_SIZE: int = None
 
+    # Token budgets, counted with the generation model's tokenizer.
+    # Input = system prompt + question + retrieved chunks (see GenerationController).
     DEFAULT_INPUT_MAX_TOKENS: int = None
     DEFAULT_OUTPUT_MAX_TOKENS: int = None
     DEFAULT_TEMPERATURE: float = None
+
+    # ==================== Chunking / Retrieval ====================
+
+    # Recursive character text splitting, in characters
+    # (FILE_DEFAULT_CHUNK_SIZE above is the upload read size in bytes, not this)
+    TEXT_CHUNK_SIZE: int = 800
+    TEXT_CHUNK_OVERLAP: int = 150
+
+    # Chunks retrieved when a request does not send `limit`
+    RETRIEVAL_TOP_K: int = 5
+    # Characters of each retrieved chunk shown in the `sources` of an answer
+    SOURCE_SNIPPET_LENGTH: int = 200
+
+    # ==================== Logging ====================
+
+    # DEBUG, INFO, WARNING or ERROR: level of this project's own logs
+    LOG_LEVEL: str = "INFO"
 
     # ==================== Vector DB Config ====================
 

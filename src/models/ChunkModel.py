@@ -53,6 +53,21 @@ class ChunkModel(BaseDataModel):
             await self.collection.bulk_write(operations)
         return len(chunks)
 
-    async def delete_chunk_by_project_id(self, project_id: ObjectId):
-        result = await self.collection.delete_many({"chunk_project_id": project_id})
+    async def get_chunk_ids_by_file_id(self, file_id: ObjectId) -> list:
+        docs = await self.collection.find({"chunk_file_id": file_id}, {"_id": 1}).to_list(
+            length=None
+        )
+        return [doc["_id"] for doc in docs]
+
+    async def get_project_chunk_refs_except(self, project_id: ObjectId, keep_ids: list):
+        """(_id, chunk_file_id) of the project's chunks that are not in keep_ids."""
+        return await self.collection.find(
+            {"chunk_project_id": project_id, "_id": {"$nin": keep_ids}},
+            {"_id": 1, "chunk_file_id": 1},
+        ).to_list(length=None)
+
+    async def delete_chunks_by_ids(self, chunk_ids: list):
+        if not chunk_ids:
+            return 0
+        result = await self.collection.delete_many({"_id": {"$in": chunk_ids}})
         return result.deleted_count

@@ -59,6 +59,16 @@ class VectorDBInterface(ABC):
         pass
 
     @abstractmethod
+    def get_existing_ids(self, collection_name: str, record_ids: List[str]) -> set:
+        """Subset of record_ids already stored (empty if the collection is missing)."""
+        pass
+
+    @abstractmethod
+    def delete_by_metadata(self, collection_name: str, key: str, value: str):
+        """Delete the records whose metadata[key] == value (no-op if the collection is missing)."""
+        pass
+
+    @abstractmethod
     def search_by_vector(
         self,
         collection_name: str,

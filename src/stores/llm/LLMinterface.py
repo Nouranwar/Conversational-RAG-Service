@@ -22,6 +22,11 @@ class LLMinterface(ABC):
         pass
 
     @abstractmethod
+    def count_tokens(self, text: str) -> int:
+        """Number of tokens `text` takes for the generation model."""
+        pass
+
+    @abstractmethod
     def embed_text(self, text: str, document_type: str):
         pass
 

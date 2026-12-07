@@ -53,6 +53,12 @@ class FileModel(BaseDataModel):
             return [File(**result) for result in result]
         return None
 
+    async def get_files_by_hash(self, file_project_id: str, file_hash: str):
+        result = await self.collection.find(
+            {"file_project_id": file_project_id, "file_hash": file_hash}
+        ).to_list(length=None)
+        return [File(**record) for record in result]
+
     async def get_file_record(self, file_project_id: str, file_name: str):
         result = await self.collection.find_one(
             {
@@ -67,3 +73,15 @@ class FileModel(BaseDataModel):
         if result:
             return File(**result)
         return None
+
+    async def get_file_by_id(self, file_project_id, file_id: str):
+        if not ObjectId.is_valid(file_id):
+            return None
+        result = await self.collection.find_one(
+            {"_id": ObjectId(file_id), "file_project_id": file_project_id}
+        )
+        return File(**result) if result else None
+
+    async def delete_file(self, file_id: ObjectId) -> int:
+        result = await self.collection.delete_one({"_id": file_id})
+        return result.deleted_count

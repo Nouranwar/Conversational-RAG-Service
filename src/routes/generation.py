@@ -5,11 +5,10 @@ from fastapi.concurrency import run_in_threadpool
 from fastapi.responses import JSONResponse
 
 from controllers.GenerationController import GenerationController
+from models import ResponseSignal
 from routes.schemes.search import SearchRequest
 
-from models import ResponseSignal
-
-logger = logging.getLogger("uvicorn.error")
+logger = logging.getLogger(__name__)
 
 generation_router = APIRouter(
     prefix="/api/v1/generation",
@@ -25,11 +24,11 @@ async def answer_question(request: Request, project_id: str, body: SearchRequest
         embedding_client=request.app.embedding_client,
         vectordb_client=request.app.vectordb_client,
     )
-    answer, sources = await run_in_threadpool(
+    answer, chunks = await run_in_threadpool(
         controller.answer, project_id, body.text, body.limit
     )
 
-    if sources is None:
+    if chunks is None:
         return JSONResponse(
             status_code=status.HTTP_400_BAD_REQUEST,
             content={"signal": ResponseSignal.PROJECT_INDEXING_FAILED.value},
@@ -39,6 +38,11 @@ async def answer_question(request: Request, project_id: str, body: SearchRequest
             status_code=status.HTTP_400_BAD_REQUEST,
             content={"signal": ResponseSignal.GENERATION_FAILED.value},
         )
+
     return JSONResponse(
-        content={"signal": ResponseSignal.GENERATION_SUCCESS.value, "answer": answer, "sources": sources}
+        content={
+            "signal": ResponseSignal.GENERATION_SUCCESS.value,
+            "answer": answer,
+            "sources": controller.format_sources(chunks),
+        }
     )

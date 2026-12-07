@@ -36,6 +36,11 @@ class ProjectModel(BaseDataModel):
 
         return project
 
+    async def get_project(self, project_id: str):
+        """The project, or None; unlike get_project_or_create_one it never creates one."""
+        record = await self.collectin.find_one({"project_id": project_id})
+        return Project(**record) if record else None
+
     async def get_project_or_create_one(self, project_id: str):
 
         record = await self.collectin.find_one({"project_id": project_id})

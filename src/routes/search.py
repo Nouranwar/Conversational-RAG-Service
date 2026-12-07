@@ -9,7 +9,7 @@ from routes.schemes.search import SearchRequest
 from models import ResponseSignal
 
 
-logger = logging.getLogger("uvicorn.error")
+logger = logging.getLogger(__name__)
 
 search_router = APIRouter(
     prefix="/api/v1/search",
@@ -32,4 +32,4 @@ async def semantic_search(request: Request, project_id: str, body: SearchRequest
             status_code=status.HTTP_400_BAD_REQUEST,
             content={"signal": ResponseSignal.PROJECT_INDEXING_FAILED.value},
         )
-    return JSONResponse(content={"signal": ResponseSignal.GENERATION_SUCCESS.value, "results": results})
+    return JSONResponse(content={"signal": ResponseSignal.SEARCH_SUCCESS.value, "results": results})

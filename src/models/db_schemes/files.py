@@ -10,6 +10,7 @@ class File(BaseModel):
     file_type: str = Field(..., min_length=1)
     file_name: str = Field(..., min_length=1)
     file_size: int = Field(ge=0, default=0)
+    file_hash: Optional[str] = None  # sha256 of the content, to spot re-uploads
     file_config: dict = Field(default=dict)
     created_at: datetime = Field(
         default_factory=lambda: datetime.now(timezone.utc),

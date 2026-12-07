@@ -1,8 +1,12 @@
+import logging
+import time
 import uuid
 from typing import List
 
 from stores.llm.LLMEnums import DocumentTypeEnums
 from .BaseController import BaseController
+
+logger = logging.getLogger(__name__)
 
 
 class EmbeddingController(BaseController):
@@ -18,28 +22,52 @@ class EmbeddingController(BaseController):
         # Qdrant ids must be unsigned ints or UUIDs; derive a stable UUID from the Mongo id
         return str(uuid.uuid5(uuid.NAMESPACE_OID, str(chunk_id)))
 
+    def delete_file_vectors(self, project_id: str, file_id) -> None:
+        """Remove only the vectors that were built from this file."""
+        self.vectordb_client.delete_by_metadata(
+            collection_name=self.get_collection_name(project_id),
+            key="file_id",
+            value=str(file_id),
+        )
+
+    def reset_collection(self, project_id: str) -> None:
+        """Drop the project's vectors and start from an empty collection."""
+        self.vectordb_client.create_collection(
+            collection_name=self.get_collection_name(project_id),
+            embedding_size=self.embedding_client.embedding_size,
+            do_reset=True,
+        )
+
     def index_chunks(
         self,
         project_id: str,
         chunks: List,
-        do_reset: bool = False,
         batch_size: int = 50,
     ) -> int:
-        """Embed chunk texts and upsert them. Returns number of chunks indexed."""
+        """Embed the chunks that are not in the collection yet and add them; vectors already
+        there are kept as they are (chunks never change, so re-embedding them would only cost
+        API calls). Returns how many of `chunks` are in the collection afterwards."""
+        started = time.perf_counter()
         collection = self.get_collection_name(project_id)
         self.vectordb_client.create_collection(
             collection_name=collection,
             embedding_size=self.embedding_client.embedding_size,
-            do_reset=do_reset,
         )
 
+        ids_in_batch = [self.point_id(chunk.id) for chunk in chunks]
+        already = self.vectordb_client.get_existing_ids(collection, ids_in_batch)
+
         texts, vectors, metadatas, ids = [], [], [], []
+        skipped = 0
         for chunk in chunks:
+            if self.point_id(chunk.id) in already:
+                continue
             vector = self.embedding_client.embed_text(
                 text=chunk.chunk_text, document_type=DocumentTypeEnums.DOCUMENT.value
             )
-            
-            if vector is None:
+
+            if vector is None:  # the embedding client logged the cause
+                skipped += 1
                 continue
             texts.append(chunk.chunk_text)
             vectors.append(vector)
@@ -54,7 +82,7 @@ class EmbeddingController(BaseController):
             ids.append(self.point_id(chunk.id))
 
         if not texts:
-            return 0
+            return len(already)
 
         ok = self.vectordb_client.insert_many(
             collection_name=collection,
@@ -64,4 +92,18 @@ class EmbeddingController(BaseController):
             record_ids=ids,
             batch_size=batch_size,
         )
-        return len(texts) if ok else 0
+        if not ok:  # Qdrant logged the cause and how many points were stored
+            return len(already)
+
+        logger.log(
+            logging.WARNING if skipped else logging.INFO,
+            "Indexed %s/%s chunks of project %s into %s%s%s (%.2fs)",
+            len(texts) + len(already),
+            len(chunks),
+            project_id,
+            collection,
+            f", {len(already)} were already there" if already else "",
+            f", {skipped} skipped: embedding failed" if skipped else "",
+            time.perf_counter() - started,
+        )
+        return len(texts) + len(already)

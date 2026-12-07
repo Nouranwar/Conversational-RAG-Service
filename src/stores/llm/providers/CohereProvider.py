@@ -1,6 +1,7 @@
 from ..LLMinterface import LLMinterface
 from ..LLMEnums import CoHereEnums, DocumentTypeEnums
 import logging
+import time
 import cohere
 
 
@@ -8,13 +9,11 @@ class CohereProvider(LLMinterface):
     def __init__(
         self,
         api_key: str,
-        default_input_max_tokens: int = 1000,
         default_output_max_tokens: int = 1000,
         default_temperature: float = 0.1,
     ):
         self.api_key = api_key
 
-        self.default_input_max_tokens = default_input_max_tokens
         self.default_output_max_tokens = default_output_max_tokens
 
         self.default_temperature = default_temperature
@@ -34,8 +33,20 @@ class CohereProvider(LLMinterface):
         self.embedding_model_id = model_id
         self.embedding_size = embedding_size
 
-    def process_text(self, text: str):
-        return text[: self.default_input_max_tokens].strip()
+    def count_tokens(self, text: str) -> int:
+        # The SDK tokenizes locally (it downloads the model's tokenizer once and caches it),
+        # so this is exact and costs no API call per text.
+        try:
+            return len(
+                self.client.tokenize(text=text, model=self.generation_model_id).tokens
+            )
+        except Exception:
+            # len(text) can only over-estimate, so callers stay under their limit
+            self.loggere.warning(
+                "Tokenizer unavailable, falling back to the character count",
+                exc_info=True,
+            )
+            return len(text)
 
     def generate_text(
         self,
@@ -61,11 +72,22 @@ class CohereProvider(LLMinterface):
         messages = list(chat_history or [])
         messages.append(self.construct_prompt(prompt=prompt, role=CoHereEnums.USER.value))
 
+        started = time.perf_counter()
         response = self.client.chat(
             model=self.generation_model_id,
             messages=messages,
             temperature=temperature,
             max_tokens=max_output_tokens,
+        )
+
+        usage = getattr(getattr(response, "usage", None), "tokens", None)
+        self.loggere.info(
+            "Cohere chat: model=%s input_tokens=%s output_tokens=%s finish_reason=%s (%.2fs)",
+            self.generation_model_id,
+            getattr(usage, "input_tokens", None),
+            getattr(usage, "output_tokens", None),
+            response.finish_reason,
+            time.perf_counter() - started,
         )
 
         response_text = None
@@ -97,12 +119,21 @@ class CohereProvider(LLMinterface):
             else CoHereEnums.QUERY.value
         )
 
+        started = time.perf_counter()
         response = self.client.embed(
             model=self.embedding_model_id,
-            texts=[self.process_text(text)],
+            texts=[text.strip()],
             input_type=input_type,
             output_dimension=self.embedding_size,
             embedding_types=["float"],
+            truncate="END",  # the model cuts over-long input itself, in tokens
+        )
+        self.loggere.debug(
+            "Cohere embed: model=%s input_type=%s characters=%s (%.2fs)",
+            self.embedding_model_id,
+            input_type,
+            len(text),
+            time.perf_counter() - started,
         )
 
         if not response or not response.embeddings or not response.embeddings.float_:
@@ -114,5 +145,5 @@ class CohereProvider(LLMinterface):
     def construct_prompt(self, prompt: str, role: str):
         return {
             "role": role,
-            "content": self.process_text(prompt),
+            "content": prompt.strip(),
         }
