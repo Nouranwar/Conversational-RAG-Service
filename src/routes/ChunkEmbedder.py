@@ -44,7 +44,8 @@ async def index_project(
         # before reading any chunk: the old vectors must go even if the project has none left
         await run_in_threadpool(controller.reset_collection, project_id)
 
-    indexed, page_size = 0, 100
+    # one page of chunks = one embedding request
+    indexed, page_size = 0, controller.embedding_batch_size
     cursor = chunk_model.collection.find({"chunk_project_id": project.id}).sort(
         "chunk_order", 1
     )

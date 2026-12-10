@@ -6,6 +6,8 @@ import cohere
 
 
 class CohereProvider(LLMinterface):
+    MAX_TEXTS_PER_REQUEST = 96  # Cohere embed limit
+
     def __init__(
         self,
         api_key: str,
@@ -105,6 +107,22 @@ class CohereProvider(LLMinterface):
         return response_text.strip()
 
     def embed_text(self, text: str, document_type: str):
+        vectors = self.embed_texts([text], document_type)
+        return vectors[0] if vectors else None
+
+    def embed_texts(self, texts: list, document_type: str):
+        """One Cohere request for all `texts`; more than the API's limit of 96 per request
+        are split into as few requests as possible. Returns the vectors in the same order,
+        or None if a request failed."""
+        if len(texts) > self.MAX_TEXTS_PER_REQUEST:
+            vectors = []
+            for i in range(0, len(texts), self.MAX_TEXTS_PER_REQUEST):
+                part = self.embed_texts(texts[i : i + self.MAX_TEXTS_PER_REQUEST], document_type)
+                if part is None:
+                    return None
+                vectors.extend(part)
+            return vectors
+
         if not self.client:
             self.loggere.error("Cohere client not initialized")
             return None
@@ -112,6 +130,9 @@ class CohereProvider(LLMinterface):
         if not self.embedding_model_id:
             self.loggere.error("embedding model not set")
             return None
+
+        if not texts:
+            return []
 
         input_type = (
             CoHereEnums.DOCUMENT.value
@@ -122,25 +143,31 @@ class CohereProvider(LLMinterface):
         started = time.perf_counter()
         response = self.client.embed(
             model=self.embedding_model_id,
-            texts=[text.strip()],
+            texts=[text.strip() for text in texts],
             input_type=input_type,
             output_dimension=self.embedding_size,
             embedding_types=["float"],
             truncate="END",  # the model cuts over-long input itself, in tokens
         )
         self.loggere.debug(
-            "Cohere embed: model=%s input_type=%s characters=%s (%.2fs)",
+            "Cohere embed: model=%s input_type=%s texts=%s characters=%s (%.2fs)",
             self.embedding_model_id,
             input_type,
-            len(text),
+            len(texts),
+            sum(len(text) for text in texts),
             time.perf_counter() - started,
         )
 
-        if not response or not response.embeddings or not response.embeddings.float_:
-            self.loggere.error("Error while embedding text with Cohere")
+        vectors = response.embeddings.float_ if response and response.embeddings else None
+        if not vectors or len(vectors) != len(texts):
+            self.loggere.error(
+                "Error while embedding %s texts with Cohere (got %s vectors)",
+                len(texts),
+                len(vectors) if vectors else 0,
+            )
             return None
 
-        return response.embeddings.float_[0]
+        return vectors
 
     def construct_prompt(self, prompt: str, role: str):
         return {

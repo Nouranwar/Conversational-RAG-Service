@@ -17,6 +17,10 @@ class EmbeddingController(BaseController):
         self.embedding_client = embedding_client
         self.vectordb_client = vectordb_client
 
+    @property
+    def embedding_batch_size(self) -> int:
+        return max(1, self.app_settings.EMBEDDING_BATCH_SIZE)
+
     @staticmethod
     def point_id(chunk_id: str) -> str:
         # Qdrant ids must be unsigned ints or UUIDs; derive a stable UUID from the Mongo id
@@ -57,29 +61,32 @@ class EmbeddingController(BaseController):
         ids_in_batch = [self.point_id(chunk.id) for chunk in chunks]
         already = self.vectordb_client.get_existing_ids(collection, ids_in_batch)
 
+        pending = [c for c in chunks if self.point_id(c.id) not in already]
+
+        # Batch embedding: EMBEDDING_BATCH_SIZE chunks per API request, not one request each.
         texts, vectors, metadatas, ids = [], [], [], []
         skipped = 0
-        for chunk in chunks:
-            if self.point_id(chunk.id) in already:
-                continue
-            vector = self.embedding_client.embed_text(
-                text=chunk.chunk_text, document_type=DocumentTypeEnums.DOCUMENT.value
+        for start in range(0, len(pending), self.embedding_batch_size):
+            group = pending[start : start + self.embedding_batch_size]
+            group_vectors = self.embedding_client.embed_texts(
+                texts=[c.chunk_text for c in group],
+                document_type=DocumentTypeEnums.DOCUMENT.value,
             )
-
-            if vector is None:  # the embedding client logged the cause
-                skipped += 1
+            if group_vectors is None:  # the embedding client logged the cause
+                skipped += len(group)  # a repeat of the request embeds only what is missing
                 continue
-            texts.append(chunk.chunk_text)
-            vectors.append(vector)
-            metadatas.append(
-                {
-                    **(chunk.chunk_metadata or {}),
-                    "chunk_id": str(chunk.id),
-                    "chunk_order": chunk.chunk_order,
-                    "file_id": str(chunk.chunk_file_id),
-                }
-            )
-            ids.append(self.point_id(chunk.id))
+            for chunk, vector in zip(group, group_vectors):
+                texts.append(chunk.chunk_text)
+                vectors.append(vector)
+                metadatas.append(
+                    {
+                        **(chunk.chunk_metadata or {}),
+                        "chunk_id": str(chunk.id),
+                        "chunk_order": chunk.chunk_order,
+                        "file_id": str(chunk.chunk_file_id),
+                    }
+                )
+                ids.append(self.point_id(chunk.id))
 
         if not texts:
             return len(already)
@@ -103,7 +110,7 @@ class EmbeddingController(BaseController):
             project_id,
             collection,
             f", {len(already)} were already there" if already else "",
-            f", {skipped} skipped: embedding failed" if skipped else "",
+            f", {skipped} skipped: embedding request failed" if skipped else "",
             time.perf_counter() - started,
         )
         return len(texts) + len(already)

@@ -31,5 +31,11 @@ class LLMinterface(ABC):
         pass
 
     @abstractmethod
+    def embed_texts(self, texts: list, document_type: str):
+        """Embed several texts in ONE request. Returns their vectors in the same order,
+        or None when the request failed."""
+        pass
+
+    @abstractmethod
     def construct_prompt(self, prompt: str, role: str):
         pass

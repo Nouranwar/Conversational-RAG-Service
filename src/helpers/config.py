@@ -43,10 +43,20 @@ class Settings(BaseSettings):
     # Characters of each retrieved chunk shown in the `sources` of an answer
     SOURCE_SNIPPET_LENGTH: int = 200
 
+    # Chunks embedded per request (batch embedding). Cohere accepts at most 96 per request.
+    EMBEDDING_BATCH_SIZE: int = 96
+
     # ==================== Logging ====================
 
     # DEBUG, INFO, WARNING or ERROR: level of this project's own logs
     LOG_LEVEL: str = "INFO"
+
+    # ==================== Evaluation (python -m evaluation.run) ====================
+
+    # Golden dataset: a .json file, or a folder holding exactly one
+    EVAL_GOLDEN_DATASET: str = "evaluation/GD"
+    # BERTScore model; empty = the library default for English (roberta-large)
+    EVAL_BERTSCORE_MODEL_TYPE: str | None = None
 
     # ==================== Vector DB Config ====================
 

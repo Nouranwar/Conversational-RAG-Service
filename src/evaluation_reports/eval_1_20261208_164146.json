@@ -1,0 +1,690 @@
+{
+  "created_at": "2026-12-08T16:41:46",
+  "project_id": "1",
+  "dataset": {
+    "path": "evaluation\\GD\\ai_llm_rag_qa.json",
+    "sha256": "e8de066700ef"
+  },
+  "top_k": 5,
+  "generation_model": "command-a-03-2025",
+  "embedding_model": "embed-v5.0-pro",
+  "summary": {
+    "questions": 50,
+    "answered": 50,
+    "failed": 0,
+    "metrics": {
+      "bertscore_f1": {
+        "mean": 0.8836,
+        "min": 0.8257,
+        "max": 0.9352
+      },
+      "bertscore_precision": {
+        "mean": 0.8495,
+        "min": 0.7973,
+        "max": 0.9065
+      },
+      "bertscore_recall": {
+        "mean": 0.9209,
+        "min": 0.8561,
+        "max": 0.9716
+      },
+      "cosine_similarity": {
+        "mean": 0.8281,
+        "min": 0.653,
+        "max": 0.9496
+      }
+    }
+  },
+  "items": [
+    {
+      "id": 1,
+      "question": "What is generative AI?",
+      "reference": "Generative AI refers to machine learning systems designed to produce new data that statistically resembles their training distribution, such as text, images, audio, video, and code.",
+      "generated": "Generative AI refers to machine learning systems designed to produce new data that statistically resembles their training distribution [1]. Unlike discriminative models, which classify or predict outcomes, generative models synthesize novel outputs such as text, images, or audio [1]. These systems are capable of creating content across multiple modalities, including text, images, video, and audio [2][4][5], and are built using large-scale neural architectures such as transformers, variational autoencoders (VAEs), and generative adversarial networks (GANs) [3]. Generative AI has become a core component of global digital infrastructure, reshaping how information is produced, consumed, and validated in both consumer and enterprise contexts [1].",
+      "scores": {
+        "cosine_similarity": 0.8772667646408081,
+        "bertscore_precision": 0.8642074465751648,
+        "bertscore_recall": 0.9617650508880615,
+        "bertscore_f1": 0.9103801250457764
+      },
+      "status": "ok"
+    },
+    {
+      "id": 2,
+      "question": "How do generative models differ from discriminative models?",
+      "reference": "Discriminative models classify or predict outcomes, whereas generative models synthesise novel outputs such as text, images, or audio.",
+      "generated": "Generative models differ from discriminative models in their primary functions and outputs. While discriminative models focus on **classifying or predicting outcomes** [1], generative models are designed to **synthesize novel outputs** such as text, images, or audio [1]. Generative models learn probabilistic representations of data distributions, enabling them to generate coherent and contextually relevant outputs [2]. This capability allows them to create new content across various domains, including text, image, audio, video, and code [3][5], whereas discriminative models are more task-specific and analytical in nature.",
+      "scores": {
+        "cosine_similarity": 0.936082124710083,
+        "bertscore_precision": 0.8663336038589478,
+        "bertscore_recall": 0.9403175711631775,
+        "bertscore_f1": 0.9018107652664185
+      },
+      "status": "ok"
+    },
+    {
+      "id": 3,
+      "question": "Which neural architectures are typically used to build generative AI systems?",
+      "reference": "Large-scale neural architectures such as transformers, variational autoencoders (VAEs), and generative adversarial networks (GANs). These models learn probabilistic representations of data distributions, which lets them generate coherent and contextually relevant outputs.",
+      "generated": "Generative AI systems are typically built using large-scale neural architectures such as **transformers**, **variational autoencoders (VAEs)**, and **generative adversarial networks (GANs)**. Additionally, **large language models (LLMs)**, which are often transformer-based, and **diffusion models** are also central to modern generative AI systems. These architectures are mentioned in the documents as key components for generating coherent and contextually relevant outputs across various applications like text, images, and video [1][2][3][4][5].",
+      "scores": {
+        "cosine_similarity": 0.8203552961349487,
+        "bertscore_precision": 0.8749574422836304,
+        "bertscore_recall": 0.9280263781547546,
+        "bertscore_f1": 0.900710940361023
+      },
+      "status": "ok"
+    },
+    {
+      "id": 4,
+      "question": "What did the 2017 transformer architecture (Vaswani et al.) replace, and with what?",
+      "reference": "Transformers replaced recurrent neural networks (RNNs) with attention mechanisms capable of modelling long-range dependencies in text.",
+      "generated": "The 2017 transformer architecture (Vaswani et al.) replaced **recurrent neural networks (RNNs)** with **attention mechanisms** capable of modeling long-range dependencies in text [1]. This shift enabled parallel processing of sequential data and significantly improved language model performance [2].",
+      "scores": {
+        "cosine_similarity": 0.8726972341537476,
+        "bertscore_precision": 0.8831711411476135,
+        "bertscore_recall": 0.9579885005950928,
+        "bertscore_f1": 0.919059693813324
+      },
+      "status": "ok"
+    },
+    {
+      "id": 5,
+      "question": "Why was the transformer architecture an important milestone for language models?",
+      "reference": "It enabled parallel processing of sequential data and significantly improved language model performance. It directly laid the foundation for the large language models of the 2020s.",
+      "generated": "The transformer architecture was an important milestone for language models because it enabled **parallel processing of sequential data** and significantly improved language model performance by replacing recurrent neural networks with **attention mechanisms** capable of modeling **long-range dependencies in text** [1][2]. This innovation directly laid the foundation for later **large language models (LLMs)** in the 2020s [2]. The transformer architecture, introduced by Vaswani et al. (2017) [1][2][3][4], became the basis for models like ChatGPT and other LLMs, which perform tasks such as writing, coding, translation, and summarization [4][5]. Its ability to handle sequential data efficiently and capture complex relationships in text marked a transformative shift in natural language processing (NLP) [3].",
+      "scores": {
+        "cosine_similarity": 0.7397039532661438,
+        "bertscore_precision": 0.8426069021224976,
+        "bertscore_recall": 0.9509502053260803,
+        "bertscore_f1": 0.8935061693191528
+      },
+      "status": "ok"
+    },
+    {
+      "id": 6,
+      "question": "What are large language models (LLMs) and how are they trained?",
+      "reference": "LLMs are models trained on massive corpora of text data to learn statistical relationships between words, which enables them to generate fluent and contextually appropriate language. They are built on transformer-based architectures.",
+      "generated": "Large Language Models (LLMs) are transformer-based models trained on massive datasets to understand and generate human language [1][2][3][5]. They are a significant advancement in generative AI [2] and Natural Language Processing (NLP) [3], capable of performing tasks such as writing, coding, translation, summarization, question answering, and conversational interaction [1][3][4]. \n\nLLMs are trained on vast corpora of text data to learn statistical relationships between words, enabling them to generate fluent and contextually appropriate language [2]. This training process leverages transformer architectures, which use attention mechanisms to model long-range dependencies in text [2][3][5]. The development of LLMs has been driven by large-scale datasets, increased computational power (e.g., GPUs and TPUs), and advances in neural network architectures [2]. \n\nKey characteristics of LLMs include their ability to understand context, reason through problems, and generate coherent responses [5]. Some LLMs, like ChatGPT, exhibit emergent capabilities not explicitly programmed during training [4]. By the mid-2020s, LLMs have become foundational tools in various fields, including education, legal analysis, software development, and scientific discovery [4].",
+      "scores": {
+        "cosine_similarity": 0.847797155380249,
+        "bertscore_precision": 0.8488337993621826,
+        "bertscore_recall": 0.9470726251602173,
+        "bertscore_f1": 0.8952663540840149
+      },
+      "status": "ok"
+    },
+    {
+      "id": 7,
+      "question": "Which LLM families does the document list as prominent?",
+      "reference": "The GPT series (OpenAI), Claude (Anthropic), Gemini (Google DeepMind), and LLaMA (Meta).",
+      "generated": "The document lists the following LLM families as prominent:\n\n- **GPT series** (OpenAI) [1]\n- **Claude** (Anthropic) [1][2]\n- **Gemini** (Google DeepMind) [1][2]\n- **LLaMA** (Meta) [5]\n\nAdditionally, **ChatGPT** (OpenAI) [2][5] and **Grok** (xAI) [2] are mentioned as notable conversational AI systems, though they are not explicitly listed as separate LLM families in the provided documents.",
+      "scores": {
+        "cosine_similarity": 0.8508638143539429,
+        "bertscore_precision": 0.8211939334869385,
+        "bertscore_recall": 0.9046406745910645,
+        "bertscore_f1": 0.8608998656272888
+      },
+      "status": "ok"
+    },
+    {
+      "id": 8,
+      "question": "What tasks can LLMs perform, and what are emergent capabilities?",
+      "reference": "LLMs perform summarisation, translation, reasoning, coding assistance, and conversational interaction. Emergent capabilities are abilities, shown by sufficiently large models (Wei et al., 2022), that were not explicitly programmed during training.",
+      "generated": "Large Language Models (LLMs) are capable of performing a wide range of tasks, including but not limited to:\n\n- **Summarisation** [1][2][3]\n- **Translation** [1][2][3]\n- **Reasoning** [1][5]\n- **Coding assistance** [1][3][4]\n- **Conversational interaction** [1][2]\n- **Question answering** [2]\n- **Writing** [3]\n- **Software code generation** [4]\n\n**Emergent capabilities** refer to abilities that sufficiently large models exhibit but were not explicitly programmed during training. These capabilities emerge as a result of the model's scale and complexity, and they represent a significant advancement in the field of AI. Research has shown that these emergent capabilities are a hallmark of large language models, particularly those based on transformer architectures [1]. \n\nExamples of emergent capabilities include, but are not limited to:\n- **Contextual understanding** [5]\n- **Problem-solving through reasoning** [5]\n- **Generating coherent and context-aware text outputs** [2]\n\nThese capabilities have made LLMs foundational tools in various industries, including education, legal analysis, software development, and scientific discovery [1].",
+      "scores": {
+        "cosine_similarity": 0.9083395600318909,
+        "bertscore_precision": 0.8090013861656189,
+        "bertscore_recall": 0.8892687559127808,
+        "bertscore_f1": 0.8472382426261902
+      },
+      "status": "ok"
+    },
+    {
+      "id": 9,
+      "question": "Which three converging factors drove the rapid development of generative AI?",
+      "reference": "Large-scale datasets, increased computational power (particularly GPUs and TPUs), and advances in neural network architectures.",
+      "generated": "The three converging factors that drove the rapid development of generative AI are:\n\n1. **Large-scale datasets** [1][3][4][5]  \n2. **Increased computational power (particularly GPUs and TPUs)** [1][3][4]  \n3. **Advances in neural network architectures** [1][3][5]  \n\nThese factors are explicitly mentioned in [1] and [3], and are further supported by [4] and [5] as key drivers of AI and generative AI advancements.",
+      "scores": {
+        "cosine_similarity": 0.7641620635986328,
+        "bertscore_precision": 0.841218113899231,
+        "bertscore_recall": 0.9540321826934814,
+        "bertscore_f1": 0.8940804600715637
+      },
+      "status": "ok"
+    },
+    {
+      "id": 10,
+      "question": "What is a foundation model?",
+      "reference": "A foundation model is a general-purpose model capable of generation and adaptation across many downstream tasks, rather than a narrowly defined application. The term comes from Bommasani et al. (2021), and OpenAI is frequently cited as a key driver of this paradigm.",
+      "generated": "A foundation model is a general-purpose model that can be adapted across multiple downstream tasks. These models are typically large-scale and capable of performing a wide range of tasks, such as summarization, translation, reasoning, coding assistance, and conversational interaction [1][3][4]. Foundation models are often based on transformer-based neural networks and are trained on large datasets, enabling them to exhibit emergent capabilities not explicitly programmed during training [4][5]. They have become foundational tools in various domains, including education, business, research, legal analysis, software development, and scientific discovery [1][3][4]. The concept of foundation models is frequently associated with OpenAI and is cited as a key driver of the current AI paradigm [1].",
+      "scores": {
+        "cosine_similarity": 0.8595987558364868,
+        "bertscore_precision": 0.8671334981918335,
+        "bertscore_recall": 0.8816350102424622,
+        "bertscore_f1": 0.8743240833282471
+      },
+      "status": "ok"
+    },
+    {
+      "id": 11,
+      "question": "What architecture is ChatGPT built upon?",
+      "reference": "ChatGPT is built upon instruction-tuned transformer architectures. Released by OpenAI in 2022, it demonstrated the practical usability of LLMs in a consumer-facing interface.",
+      "generated": "ChatGPT is built upon **instruction-tuned transformer architectures** [1]. This architecture is a type of **transformer-based neural network** [3], which is a key component of large language models (LLMs) [3][4]. Transformers, introduced by Vaswani et al. (2017) [3][4][5], utilize attention mechanisms to model long-range dependencies in text, making them highly effective for tasks like conversational interaction [1][3][4].",
+      "scores": {
+        "cosine_similarity": 0.782852828502655,
+        "bertscore_precision": 0.8505171537399292,
+        "bertscore_recall": 0.9031463861465454,
+        "bertscore_f1": 0.8760420680046082
+      },
+      "status": "ok"
+    },
+    {
+      "id": 12,
+      "question": "Why is ChatGPT described as a 'technology diffusion shock'?",
+      "reference": "Within months of release it became one of the fastest-adopted digital technologies in history, turning AI from a specialist research domain into a mass-market general-purpose technology. It also triggered rapid competition among technology firms and intensified investment in foundation model research.",
+      "generated": "ChatGPT is described as a 'technology diffusion shock' because it significantly lowered the barrier to access advanced AI capabilities, enabling natural conversational interaction. Its release led to one of the fastest adoption rates in the history of digital technologies, rapidly accelerating public awareness and commercial investment in generative AI [1]. This sudden and widespread adoption transformed AI from a specialist research domain into a mass-market general-purpose technology, triggering intense competition among technology firms and global investment in foundation model research [1]. The term 'technology diffusion shock' reflects the abrupt and transformative impact ChatGPT had on the AI landscape and its broader societal and economic implications.",
+      "scores": {
+        "cosine_similarity": 0.7265953421592712,
+        "bertscore_precision": 0.884495198726654,
+        "bertscore_recall": 0.935810923576355,
+        "bertscore_f1": 0.9094297885894775
+      },
+      "status": "ok"
+    },
+    {
+      "id": 13,
+      "question": "Which model architectures enable AI image and video generation from text prompts?",
+      "reference": "Diffusion models and GAN-based architectures enable the creation of highly realistic images and videos from textual prompts.",
+      "generated": "The model architectures that enable AI image and video generation from text prompts include:\n\n1. **Generative Diffusion Models**: These are central to modern computer vision applications and are used in tools like DALL·E [1][4], Stable Diffusion [1][4], and Midjourney [1]. Diffusion models gradually refine random noise into structured images or videos based on text prompts [1].\n\n2. **Multimodal Transformer Architectures**: These are used in AI video generation tools like Sora [1][2], Runway [1][4], and Kling [2]. Transformers enable the integration of text and visual data, allowing for the generation of videos from textual descriptions [1][2].\n\n3. **Variational Autoencoders (VAEs)**: Mentioned as part of the technical foundation of generative AI systems [5], VAEs learn probabilistic representations of data distributions, aiding in coherent output generation.\n\n4. **Generative Adversarial Networks (GANs)**: Also highlighted as a key architecture in generative AI [5], GANs consist of two neural networks (a generator and a discriminator) that work together to produce realistic outputs.\n\nThese architectures, combined with large-scale datasets and computational power, drive the rapid development of AI image and video generation tools [3][5].",
+      "scores": {
+        "cosine_similarity": 0.7865647077560425,
+        "bertscore_precision": 0.8168904781341553,
+        "bertscore_recall": 0.9025300741195679,
+        "bertscore_f1": 0.8575775027275085
+      },
+      "status": "ok"
+    },
+    {
+      "id": 14,
+      "question": "What are DALL·E, Stable Diffusion, Runway ML, and Midjourney known for?",
+      "reference": "DALL·E is known for text-to-image synthesis, Stable Diffusion for open-source generative imaging, Runway ML for generative video tools, and Midjourney for high-fidelity artistic image generation.",
+      "generated": "DALL·E, Stable Diffusion, Runway ML, and Midjourney are known for their contributions to AI-driven image and video generation. Here’s a breakdown based on the provided documents:\n\n- **DALL·E**: Known for **text-to-image synthesis**, capable of creating **realistic and imaginative images** [1][2].  \n- **Stable Diffusion**: Recognized for being an **open-source generative imaging model** widely used across **creative industries** [1][2].  \n- **Runway ML**: Focused on **generative video tools** and **creative AI platforms** for **video editing and generation** [1][2][3].  \n- **Midjourney**: Known for producing **highly detailed** and **high-fidelity artistic visual outputs**, widely used in **design, entertainment, marketing, and media production** [1][3].  \n\nThese tools are central to modern computer vision applications and have significantly impacted various industries, though concerns about authenticity and misinformation have also been raised [3].",
+      "scores": {
+        "cosine_similarity": 0.9115656614303589,
+        "bertscore_precision": 0.821113109588623,
+        "bertscore_recall": 0.9144432544708252,
+        "bertscore_f1": 0.8652687668800354
+      },
+      "status": "ok"
+    },
+    {
+      "id": 15,
+      "question": "What does the term 'liquidity crisis of truth' describe?",
+      "reference": "It describes the situation in which photorealistic synthetic media makes distinguishing real from artificial content increasingly difficult (Vaccari and Chadwick, 2020).",
+      "generated": "The term 'liquidity crisis of truth' describes a situation where distinguishing real from artificial content becomes increasingly difficult due to the proliferation of photorealistic synthetic media generated by advanced AI systems. This phenomenon is highlighted in the context of generative AI tools that produce high-fidelity images, videos, and other media, making it challenging to verify the authenticity of digital information. The term is specifically mentioned in [1], where researchers discuss the implications of such technologies on authenticity, misinformation, and public trust.",
+      "scores": {
+        "cosine_similarity": 0.7407811880111694,
+        "bertscore_precision": 0.867766261100769,
+        "bertscore_recall": 0.8907289505004883,
+        "bertscore_f1": 0.8790976405143738
+      },
+      "status": "ok"
+    },
+    {
+      "id": 16,
+      "question": "How has AI changed software engineering, and what risks are noted?",
+      "reference": "Systems like GitHub Copilot (OpenAI Codex), AlphaCode, StarCoder and Code LLaMA assist developers in writing, debugging, and optimising code, improving productivity and shifting engineers toward supervisory and architect roles. Risks include security vulnerabilities, code reliability issues, and over-dependence on automated systems.",
+      "generated": "AI has significantly transformed software engineering by improving developer productivity and altering traditional workflows. Notable systems like GitHub Copilot, AlphaCode, and Code LLMs assist in writing, debugging, and optimizing software, shifting the role of human engineers from manual coders to system supervisors and architects [1][2]. However, this transformation comes with risks, including security vulnerabilities, code reliability issues, and over-dependence on automated systems [1]. Additionally, broader concerns related to AI, such as job displacement and economic disruption, also apply to software engineering [3][4]. The rapid integration of AI into software development highlights the need for careful consideration of its ethical, political, and existential risks, emphasizing the importance of global coordination and governance frameworks [5].",
+      "scores": {
+        "cosine_similarity": 0.8415534496307373,
+        "bertscore_precision": 0.8855909109115601,
+        "bertscore_recall": 0.9270294904708862,
+        "bertscore_f1": 0.9058365225791931
+      },
+      "status": "ok"
+    },
+    {
+      "id": 17,
+      "question": "Which AI coding tools does the document list among major tools?",
+      "reference": "GitHub Copilot (real-time code suggestions and autocompletion), Cursor (an AI-powered code editor), Devin (an autonomous AI software engineering system), and Claude Code (an AI system for programming, debugging, and technical reasoning).",
+      "generated": "The documents list the following AI coding tools among major tools:\n\n- **GitHub Copilot** [1][4]  \n- **Cursor** [2]  \n- **Devin** [2]  \n- **Claude Code** [2]  \n- **AlphaCode** [4]  \n- **Code LLMs such as StarCoder and Code LLaMA** [4]",
+      "scores": {
+        "cosine_similarity": 0.8102712631225586,
+        "bertscore_precision": 0.7973307371139526,
+        "bertscore_recall": 0.85610032081604,
+        "bertscore_f1": 0.8256710171699524
+      },
+      "status": "ok"
+    },
+    {
+      "id": 18,
+      "question": "Which generative AI chat tools does the document list, and who develops them?",
+      "reference": "ChatGPT (OpenAI), Claude (Anthropic), Gemini (Google DeepMind, multimodal), Grok (xAI, with real-time information access), and Perplexity (an AI-powered search and answer engine that combines language models with web retrieval).",
+      "generated": "The documents list the following generative AI chat tools and their developers:\n\n1. **ChatGPT** - Developed by **OpenAI** [1]  \n2. **Claude** - Developed by **Anthropic** [1][2]  \n3. **Gemini** - Developed by **Google DeepMind** [1][2]  \n4. **Grok** - Developed by **xAI** [1][3]  \n\nAdditionally, **Perplexity** is mentioned as an AI-powered search and answer engine, though it is not explicitly categorized as a chat tool [3].",
+      "scores": {
+        "cosine_similarity": 0.8371638655662537,
+        "bertscore_precision": 0.8243289589881897,
+        "bertscore_recall": 0.8808576464653015,
+        "bertscore_f1": 0.8516563177108765
+      },
+      "status": "ok"
+    },
+    {
+      "id": 19,
+      "question": "Which AI video generation tools are listed, and what architectures underlie them?",
+      "reference": "Runway, Sora (OpenAI, text-to-video), and Kling. They are built on multimodal transformer architectures and diffusion-based video models, extending diffusion into the temporal video domain.",
+      "generated": "The AI video generation tools listed in the documents are:\n\n1. **Runway** [1][4][5] - A creative AI platform focused on video editing and generation. The architecture underlying Runway is not explicitly mentioned, but it is generally associated with multimodal transformer architectures and diffusion-based video models [1].\n\n2. **Sora** [1][2] - A high-quality text-to-video model developed by OpenAI. Sora builds on advances in generative modeling and extends diffusion-based architectures into temporal video domains [2].\n\n3. **Kling** [2] - An advanced video generation system capable of producing realistic motion and scene composition. Like Sora, Kling is based on diffusion-based architectures extended for video generation [2].\n\nThese tools leverage **multimodal transformer architectures** and **diffusion-based video models** [1][2] as their underlying architectures.",
+      "scores": {
+        "cosine_similarity": 0.8372112512588501,
+        "bertscore_precision": 0.8490380644798279,
+        "bertscore_recall": 0.9021528959274292,
+        "bertscore_f1": 0.8747899532318115
+      },
+      "status": "ok"
+    },
+    {
+      "id": 20,
+      "question": "What are scaling laws, and what is a 'scale-driven ecosystem'?",
+      "reference": "Scaling laws (Kaplan et al., 2020) state that increases in model size, data, and compute produce predictable performance gains. A 'scale-driven ecosystem' is the academic description of AI development in which performance correlates strongly with computational resources and dataset size.",
+      "generated": "Scaling laws refer to the relationship between increases in model size, data, and compute resources, which produce predictable performance gains in AI systems. In the context of AI development, scaling laws highlight that larger models trained on more extensive datasets and with greater computational power tend to achieve better performance [3].\n\nA 'scale-driven ecosystem' is a term used to describe the AI industry where performance and capabilities are strongly correlated with the computational resources and dataset size available to organizations. In such an ecosystem, a small number of companies dominate due to their control over compute, data, and model architectures, which are critical for achieving state-of-the-art performance [1][2]. These organizations not only develop advanced AI models but also shape the underlying technological infrastructure, including hardware, cloud systems, and machine learning frameworks [2]. The concentration of power in a scale-driven ecosystem reflects the increasing importance of scale, compute, and data in determining AI model performance [2].",
+      "scores": {
+        "cosine_similarity": 0.854012131690979,
+        "bertscore_precision": 0.8751814365386963,
+        "bertscore_recall": 0.9172543287277222,
+        "bertscore_f1": 0.8957240581512451
+      },
+      "status": "ok"
+    },
+    {
+      "id": 21,
+      "question": "What AI hardware and software stack does NVIDIA provide?",
+      "reference": "GPU architectures optimised for deep learning workloads, large-scale AI training infrastructure, and software ecosystems such as CUDA and TensorRT. Together these enable foundation model scaling.",
+      "generated": "NVIDIA provides a comprehensive AI hardware and software stack, which includes:\n\n- **Hardware**:  \n  - **GPU architectures optimized for deep learning workloads** [1]  \n  - **CUDA-enabled GPUs**, essential for deep learning model training [2]  \n  - **Hardware enabling foundation model scaling** [3]  \n\n- **Software**:  \n  - **CUDA** (a parallel computing platform and application programming interface) [1][3]  \n  - **TensorRT** (a high-performance deep learning inference optimizer) [1][3]  \n  - **Large-scale AI training infrastructure** [1][3]  \n\nThese components form the core of NVIDIA's AI stack, supporting the development and deployment of advanced AI models and systems. [1][2][3]",
+      "scores": {
+        "cosine_similarity": 0.7918685674667358,
+        "bertscore_precision": 0.8047692179679871,
+        "bertscore_recall": 0.9169558882713318,
+        "bertscore_f1": 0.8572075366973877
+      },
+      "status": "ok"
+    },
+    {
+      "id": 22,
+      "question": "Which infrastructure technologies are used to train large foundation models?",
+      "reference": "CUDA-enabled NVIDIA GPUs, Google TPU accelerators (designed for large-scale machine learning workloads), and cloud AI platforms from Amazon Web Services, Microsoft Azure, and Google Cloud. They train models by distributing computation across large-scale clusters.",
+      "generated": "The infrastructure technologies used to train large foundation models include:\n\n- **TPU accelerators** developed by Google, specifically designed for large-scale machine learning workloads [1][2].  \n- **CUDA-enabled GPUs** developed by NVIDIA, essential for deep learning model training [2][3].  \n- **Cloud-based AI platforms** provided by Amazon Web Services, Microsoft Azure, and Google Cloud, which enable distributed computation across large-scale clusters [1].  \n- **Software ecosystems** supporting machine learning, such as CUDA and TensorRT, provided by NVIDIA [3][4].  \n- **Cloud computing infrastructure**, which offers scalable distributed training environments [3].  \n\nThese technologies collectively provide the computational power and scalability required to train large foundation models [1][2][3][5].",
+      "scores": {
+        "cosine_similarity": 0.8202703595161438,
+        "bertscore_precision": 0.8499689698219299,
+        "bertscore_recall": 0.9404938817024231,
+        "bertscore_f1": 0.8929429650306702
+      },
+      "status": "ok"
+    },
+    {
+      "id": 23,
+      "question": "What are OpenAI's key strengths according to the document?",
+      "reference": "Large-scale generative foundation models, multimodal systems capable of text, image, and code generation, applied AI tools widely used in education, business, and research, and ongoing work on AI alignment and safety governance.",
+      "generated": "According to the documents, OpenAI's key strengths include:\n\n- **Development of large-scale conversational models** [2][4]\n- **Research into AI alignment and safety mechanisms** [2][3]\n- **Interpretability and controllability of neural systems** [2]\n- **Reducing hallucination and unsafe outputs in generative models** [2]\n- **Development of large-scale generative foundation models** [3]\n- **Multimodal systems capable of text, image, and code generation** [3]\n- **Applied AI tools widely used in education, business, and research** [3]\n- **Ongoing work on AI alignment and safety governance** [3]\n- **Real-time reasoning and information integration** [4]\n- **Competition in frontier model research** [4]\n- **Integration of AI with dynamic data environments** [4]\n\nAdditionally, OpenAI is recognized for its influential role in demonstrating the scalability of transformer-based architectures for general-purpose language understanding and generation [1], and it is frequently cited as a key driver of the “foundation model” paradigm [3].",
+      "scores": {
+        "cosine_similarity": 0.6707638502120972,
+        "bertscore_precision": 0.8236408233642578,
+        "bertscore_recall": 0.9257845282554626,
+        "bertscore_f1": 0.8717307448387146
+      },
+      "status": "ok"
+    },
+    {
+      "id": 24,
+      "question": "What are Anthropic's key strengths according to the document?",
+      "reference": "Large-scale conversational models, research into AI alignment and safety mechanisms, interpretability and controllability of neural systems, and reducing hallucination and unsafe outputs in generative models.",
+      "generated": "According to the documents, Anthropic's key strengths include:\n\n1. **Development of large-scale conversational models** [1]\n2. **Research into AI alignment and safety mechanisms** [1][3]\n3. **Interpretability and controllability of neural systems** [1][3]\n4. **Reducing hallucination and unsafe outputs in generative models** [1]\n5. **Safety-focused frontier models** [2]\n6. **Focus on AI safety, interpretability, and alignment** [3]\n\nThese strengths are mentioned across multiple documents, highlighting Anthropic's emphasis on creating safe, controllable, and aligned AI systems.",
+      "scores": {
+        "cosine_similarity": 0.7332330346107483,
+        "bertscore_precision": 0.855113685131073,
+        "bertscore_recall": 0.9394885301589966,
+        "bertscore_f1": 0.8953176736831665
+      },
+      "status": "ok"
+    },
+    {
+      "id": 25,
+      "question": "What is Google DeepMind known for?",
+      "reference": "Reinforcement learning and decision-making systems, AI for scientific discovery (for example AlphaFold protein structure prediction), long-term AGI research, and integration of deep learning with symbolic reasoning approaches.",
+      "generated": "Google DeepMind is known for its significant contributions to artificial intelligence, particularly in the areas of reinforcement learning, decision-making systems, and scientific discovery. Key achievements include:\n\n1. **Breakthroughs in Reinforcement Learning**: DeepMind achieved major milestones such as **AlphaGo**, which defeated world champion Lee Sedol in 2016, demonstrating the power of deep reinforcement learning in complex decision-making environments [1][5].\n\n2. **Scientific AI Applications**: DeepMind developed **AlphaFold**, a groundbreaking tool for protein structure prediction, which has advanced biological research [3][4].\n\n3. **Artificial General Intelligence (AGI) Research**: DeepMind is focused on long-term research into AGI, aiming to create AI systems capable of advanced reasoning and scientific discovery [2][3].\n\n4. **Exceeding Human Performance**: DeepMind's AI systems have surpassed human performance in highly complex domains, including games and biological prediction systems [2].\n\n5. **Leadership in AI Research**: DeepMind is recognized as a leading research organization in AI, with strengths in reinforcement learning, deep learning, and scientific AI applications [3][5].\n\nThese achievements highlight DeepMind's role as a pioneer in advancing AI capabilities and applications.",
+      "scores": {
+        "cosine_similarity": 0.6529531478881836,
+        "bertscore_precision": 0.828125536441803,
+        "bertscore_recall": 0.9006630778312683,
+        "bertscore_f1": 0.8628724813461304
+      },
+      "status": "ok"
+    },
+    {
+      "id": 26,
+      "question": "What is Meta's role in the AI ecosystem?",
+      "reference": "Meta is a major contributor to open-source AI, providing open-weight foundation models (such as LLaMA), large-scale computer vision and NLP research, social-media-scale training datasets, and multimodal and multilingual research.",
+      "generated": "Meta's role in the AI ecosystem is primarily as a **major contributor to open-source artificial intelligence research and large-scale machine learning systems** [1]. Additionally, Meta AI (Facebook AI Research) has made significant contributions to **computer vision, NLP research, and open-source AI models**, thereby accelerating global AI research accessibility [2]. Meta is also recognized as a leading organization in **open-source AI** [4] and is part of the elite group of companies dominating frontier model development and AI infrastructure [3][4]. Its efforts are integral to the **scale-driven ecosystem** where performance is strongly correlated with computational resources and dataset size [3].",
+      "scores": {
+        "cosine_similarity": 0.8165374994277954,
+        "bertscore_precision": 0.8622339367866516,
+        "bertscore_recall": 0.8706358075141907,
+        "bertscore_f1": 0.866414487361908
+      },
+      "status": "ok"
+    },
+    {
+      "id": 27,
+      "question": "What are Microsoft's and Amazon's core AI strengths?",
+      "reference": "Microsoft: enterprise AI integration, Azure cloud infrastructure, partnerships with frontier AI labs, and generative AI in productivity tools. Amazon: cloud AI infrastructure through AWS, including the SageMaker machine learning platform, plus AI-driven logistics and enterprise AI deployment tools.",
+      "generated": "Based on the provided documents, here are the core AI strengths of Microsoft and Amazon:\n\n**Microsoft** (Documents [2], [3], [4], [5]):\n\n* **Enterprise AI integration:** Microsoft excels at integrating AI into existing enterprise software ecosystems, making it accessible and useful for businesses. (Documents [2], [3], [5])\n * **Cloud computing infrastructure (Azure):**  Azure provides the scalable cloud infrastructure necessary for training and deploying AI models. (Document [2])\n* **Strategic partnerships with frontier AI labs:** Microsoft collaborates with leading AI research labs to stay at the forefront of innovation. (Document [2])\n * **Deployment of generative AI across productivity tools:** Microsoft is actively incorporating generative AI into its productivity suite, enhancing tools like Word, Excel, and PowerPoint. (Document [2])\n\n**Amazon** (Documents [1], [3]):\n\n* **Cloud-based machine learning platforms (AWS SageMaker):** Amazon Web Services (AWS) offers powerful tools like SageMaker for building, training, and deploying machine learning models in the cloud. (Document [1])\n * **AI-driven logistics and supply chain optimization:** Amazon leverages AI to optimize its vast logistics network, improving efficiency and delivery times. (Document [1])\n * **Large-scale data storage and processing infrastructure:** AWS provides the infrastructure needed to handle the massive datasets required for training and running AI models. (Document [1])\n * **Enterprise AI deployment tools:** Amazon offers tools and services to help businesses deploy AI solutions at scale. (Document [1])",
+      "scores": {
+        "cosine_similarity": 0.8748548626899719,
+        "bertscore_precision": 0.8139921426773071,
+        "bertscore_recall": 0.9047526121139526,
+        "bertscore_f1": 0.8569760322570801
+      },
+      "status": "ok"
+    },
+    {
+      "id": 28,
+      "question": "What are Tesla's and xAI's core AI strengths?",
+      "reference": "Tesla: autonomous driving based on deep neural networks, real-world data collection from vehicle fleets, humanoid robotics, and end-to-end AI perception and control. xAI: large-scale conversational AI systems, real-time reasoning and information integration, and frontier model research.",
+      "generated": "Tesla's core AI strengths include:\n\n* **Autonomous driving systems based on deep neural networks** [1]\n* **Real-world large-scale data collection from vehicle fleets** [1][2]\n* **Robotics development (e.g., humanoid automation systems like Optimus)** [1][2][5]\n* **End-to-end AI perception and control systems** [2]\n\nxAI's core AI strengths include:\n\n* **Development of large-scale conversational AI systems** [2]\n* **Real-time reasoning and information integration** [2]\n* **Competition in frontier model research** [2]",
+      "scores": {
+        "cosine_similarity": 0.888369619846344,
+        "bertscore_precision": 0.8531545996665955,
+        "bertscore_recall": 0.9325589537620544,
+        "bertscore_f1": 0.8910914063453674
+      },
+      "status": "ok"
+    },
+    {
+      "id": 29,
+      "question": "Which Chinese AI companies does the document name?",
+      "reference": "Baidu, Alibaba Cloud AI, Tencent AI, ByteDance, SenseTime, and DeepSeek.",
+      "generated": "The Chinese AI companies named in the documents are:\n\n- Baidu\n- Alibaba Cloud AI\n- Tencent AI\n- ByteDance\n- SenseTime\n- DeepSeek\n\nThese companies are listed in Document [2] as major Chinese AI firms.",
+      "scores": {
+        "cosine_similarity": 0.8900458812713623,
+        "bertscore_precision": 0.8469117879867554,
+        "bertscore_recall": 0.9054440259933472,
+        "bertscore_f1": 0.8752003312110901
+      },
+      "status": "ok"
+    },
+    {
+      "id": 30,
+      "question": "Which European AI organisations are named, and what is the EU AI Act?",
+      "reference": "Mistral AI (France), Aleph Alpha (Germany), and DeepMind (UK origin). The EU AI Act is described as the world's first comprehensive legal framework for AI risk classification and governance.",
+      "generated": "The named European AI organisations are:\n- **Mistral AI (France)**\n- **Aleph Alpha (Germany)**\n- **DeepMind (UK origin, now Alphabet subsidiary)**\n\nThe **EU AI Act** is described as the world’s first comprehensive legal framework for AI risk classification and governance, introduced by the European Commission in 2021 [1]. It aims to establish strong AI governance and regulatory frameworks, emphasizing AI ethics, human-centred AI, and privacy protections (aligned with the GDPR framework) [1].",
+      "scores": {
+        "cosine_similarity": 0.911547064781189,
+        "bertscore_precision": 0.880654513835907,
+        "bertscore_recall": 0.9587418437004089,
+        "bertscore_f1": 0.9180406928062439
+      },
+      "status": "ok"
+    },
+    {
+      "id": 31,
+      "question": "What is China's Next Generation Artificial Intelligence Development Plan?",
+      "reference": "A 2017 State Council strategy that positions AI as a core driver of national competitiveness and underpins China's state-driven industrial policy. China's strengths include population-scale data, surveillance and computer vision, and rapid consumer AI deployment.",
+      "generated": "China's Next Generation Artificial Intelligence Development Plan is a state-driven strategy that positions AI as a core driver of national competitiveness [1]. It is supported by massive population-scale data generation and strong state investment in AI infrastructure [1]. The plan aims to leverage China's strengths in applied AI, particularly in surveillance, e-commerce recommendation systems, and industrial automation [2]. \n\nKey aspects of China's AI strategy under this plan include:\n\n- **Leadership in surveillance and computer vision systems** [2]\n- **Advanced manufacturing and robotics supply chains** [2]\n- **Rapid deployment of AI in consumer platforms** [2]\n\nMajor Chinese AI firms contributing to this strategy include Baidu, Alibaba Cloud AI, Tencent AI, ByteDance, SenseTime, and DeepSeek [2]. \n\nThe plan also highlights China's focus on facial recognition and smart city surveillance systems, which has raised significant ethical governance debates [2].",
+      "scores": {
+        "cosine_similarity": 0.7889063358306885,
+        "bertscore_precision": 0.8483556509017944,
+        "bertscore_recall": 0.928314208984375,
+        "bertscore_f1": 0.8865357041358948
+      },
+      "status": "ok"
+    },
+    {
+      "id": 32,
+      "question": "What structural advantages give the United States its leading AI position?",
+      "reference": "Leadership in foundation model development, dominance in AI chip design (GPUs and accelerators), highly developed cloud computing infrastructure, strong venture capital funding for AI startups, and world-leading computer science universities.",
+      "generated": "The United States' leading position in AI is supported by several structural advantages, as outlined in the documents:\n\n1. **Leadership in Foundation Model Development**: The U.S. is at the forefront of developing foundational AI models, which are crucial for various AI applications [1].\n\n2. **Dominance in AI Chip Design**: The U.S. leads in the design of AI chips, particularly GPUs and accelerators, which are essential for high-performance computing in AI [1].\n\n3. **Highly Developed Cloud Computing Infrastructure**: The U.S. has a robust cloud computing infrastructure, which is vital for scaling AI applications and services [1].\n\n4. **Strong Venture Capital Funding for AI Startups**: The U.S. benefits from a vibrant venture capital ecosystem that provides significant funding for AI startups, fostering innovation and growth [1].\n\n5. **World-Leading Academic Institutions in Computer Science**: The presence of top-tier universities in the U.S. contributes to cutting-edge research and a steady supply of highly skilled talent in computer science and AI [1].\n\n6. **Private AI Investment and Frontier Model Development**: The U.S. consistently leads in private investment in AI and the development of frontier models, as noted in the Stanford AI Index Report [1].\n\n7. **Dominance of Major AI Organizations**: Key U.S.-based companies like OpenAI, Google DeepMind, Microsoft, NVIDIA, and Meta AI are leaders in large language models, generative AI systems, and AI infrastructure development [1][2].\n\n8. **Leadership in Frontier AI Scaling Laws**: The U.S. is at the forefront of understanding and applying scaling laws in AI, where increases in model size, data, and compute lead to predictable performance gains [2].\n\nThese structural advantages collectively contribute to the United States' dominant position in the global AI landscape. [1][2]",
+      "scores": {
+        "cosine_similarity": 0.7795798778533936,
+        "bertscore_precision": 0.8205896019935608,
+        "bertscore_recall": 0.8958080410957336,
+        "bertscore_f1": 0.8565506935119629
+      },
+      "status": "ok"
+    },
+    {
+      "id": 33,
+      "question": "Which technological domains does humanoid robotics combine?",
+      "reference": "AI systems for perception, reasoning, and decision-making; computer vision; robotics engineering for structure and locomotion; sensor fusion for multi-modal data; and control systems for balance, motion planning, and manipulation.",
+      "generated": "Humanoid robotics combines several core technological domains, including **artificial intelligence**, **mechanical engineering**, **neuroscience-inspired computation**, and **control theory** [1]. Additionally, it integrates **machine learning**, **computer vision**, **locomotion and balance**, **manipulation and dexterity**, and **autonomous decision-making** [3][4]. These domains collectively enable humanoid robots to perceive, reason, and act within physical environments, bridging cognition and embodiment [1][5].",
+      "scores": {
+        "cosine_similarity": 0.7868172526359558,
+        "bertscore_precision": 0.8264053463935852,
+        "bertscore_recall": 0.8839591145515442,
+        "bertscore_f1": 0.8542138934135437
+      },
+      "status": "ok"
+    },
+    {
+      "id": 34,
+      "question": "What is embodied cognition, and how did Rodney Brooks' approach differ from symbolic AI?",
+      "reference": "Embodied cognition holds that intelligence cannot be fully separated from physical interaction with the environment. Brooks' behaviour-based robotics showed that intelligent behaviour can emerge from simple layered control systems without explicit symbolic reasoning, leading to cognitive robotics that integrates learning, perception, and action.",
+      "generated": "Embodied cognition is the idea that intelligence cannot be fully separated from physical interaction with the environment [2][3]. It suggests that intelligent behavior emerges from the interaction between body, environment, and computation [2].\n\nRodney Brooks' approach, as described in Document [1], differed from symbolic AI by:\n\n* **Rejecting explicit symbolic reasoning:** Brooks' behavior-based robotics paradigm demonstrated that intelligent behavior can emerge from simple layered control systems without relying on explicit symbolic representations or rules [1].\n\n* **Emphasizing embodied interaction:**  His work aligned with embodied cognition by focusing on the integration of learning, perception, and action within a physical robot interacting with its environment [1][2].\n This contrasted with symbolic AI's focus on manipulating symbolic structures through logical rules, often detached from physical embodiment [4].\n\n* **Prioritizing adaptability:** Brooks' approach aimed for adaptive behavior through layered control systems, addressing the brittleness and lack of adaptability inherent in symbolic AI systems [1][4].",
+      "scores": {
+        "cosine_similarity": 0.879189670085907,
+        "bertscore_precision": 0.8566241264343262,
+        "bertscore_recall": 0.9389605522155762,
+        "bertscore_f1": 0.895904541015625
+      },
+      "status": "ok"
+    },
+    {
+      "id": 35,
+      "question": "Which techniques do humanoid robots use for learning motor skills and balance?",
+      "reference": "Reinforcement learning (trial-and-error in simulated or real environments), dynamic stability control, and model predictive control to maintain balance in real time. Bipedal locomotion remains one of the most complex challenges in robotics.",
+      "generated": "Humanoid robots use several techniques to learn motor skills and maintain balance, as outlined in the provided documents. These techniques include:\n\n1. **Dynamic Stability Control**: This method helps robots maintain balance in real time during bipedal movement, which is one of the most complex challenges in robotics [1].\n\n2. **Reinforcement Learning**: A key method for training humanoid robots, enabling them to learn complex motor skills through trial-and-error interactions with simulated or real environments [1][2].\n\n3. **Model Predictive Control**: Used alongside dynamic stability control to ensure real-time balance and locomotion [1].\n\n4. **Fine Motor Control and Force Feedback**: Essential for robotic manipulation and dexterity, allowing robots to perform tasks requiring precision and adaptability [1].\n\n5. **Adaptive Learning**: Incorporated into manipulation and dexterity systems to improve grasping and object interaction, often enhanced by progress in soft robotics and tactile sensing [1].\n\n6. **Embodied Cognition and Cognitive Robotics**: These theoretical frameworks emphasize the integration of learning, perception, and action, enabling adaptive behavior and the emergence of intelligent behavior from physical interaction with the environment [2][3][5].\n\n7. **Simulation-Based Training**: Advances in simulation have facilitated the training of humanoid robots in complex motor skills and balance, contributing to their deployment in commercial settings [2].\n\nThese techniques collectively enable humanoid robots to perform tasks in unstructured environments, such as homes, hospitals, and factories, by achieving stable bipedal locomotion, dexterous manipulation, and real-time adaptive decision-making [3].",
+      "scores": {
+        "cosine_similarity": 0.7863330245018005,
+        "bertscore_precision": 0.8269906044006348,
+        "bertscore_recall": 0.9114577770233154,
+        "bertscore_f1": 0.8671721816062927
+      },
+      "status": "ok"
+    },
+    {
+      "id": 36,
+      "question": "Which companies are named as major players in humanoid robotics?",
+      "reference": "Boston Dynamics (Atlas and Spot), Tesla (Optimus), Figure AI, and Agility Robotics (Digit).",
+      "generated": "The major players in humanoid robotics named in the documents are:\n\n1. **Tesla** (through its **Optimus** project) [1][2]  \n2. **Figure AI** (developer of **Figure robots**) [1][2][5]  \n3. **Agility Robotics** (developer of **Digit**) [3]  \n4. **Boston Dynamics** (developer of **Atlas robots**) [5]",
+      "scores": {
+        "cosine_similarity": 0.8848262429237366,
+        "bertscore_precision": 0.8013532161712646,
+        "bertscore_recall": 0.8969313502311707,
+        "bertscore_f1": 0.8464527130126953
+      },
+      "status": "ok"
+    },
+    {
+      "id": 37,
+      "question": "What is SLAM (simultaneous localisation and mapping)?",
+      "reference": "SLAM enables autonomous systems such as drones to construct internal representations of unknown environments while tracking their own position within them.",
+      "generated": "SLAM (simultaneous localisation and mapping) is a technique that enables drones to construct internal representations of unknown environments while tracking their position within them [1][2]. This capability is crucial for autonomous navigation, environmental mapping, and adaptive decision-making in drones [2].",
+      "scores": {
+        "cosine_similarity": 0.9219584465026855,
+        "bertscore_precision": 0.9004784822463989,
+        "bertscore_recall": 0.9512801170349121,
+        "bertscore_f1": 0.9251824021339417
+      },
+      "status": "ok"
+    },
+    {
+      "id": 38,
+      "question": "What is swarm intelligence in autonomous drone systems?",
+      "reference": "Multiple drones operate collectively through decentralised coordination algorithms inspired by biological systems such as flocking birds and insect colonies. This enables distributed task allocation, resilience if individual units are lost, and collective mission execution without central control.",
+      "generated": "Swarm intelligence in autonomous drone systems refers to the ability of large groups of drones to coordinate actions without centralized control, inspired by biological systems such as flocking birds and insect colonies [1][2]. This approach enables drones to operate collectively using decentralized coordination algorithms, resulting in distributed task execution, resilience, and scalability in complex missions [1][2][3]. Key characteristics of swarm intelligence in drone systems include:\n\n- Decentralized coordination [1][3]\n- Adaptive real-time behavior [1][3]\n- Distributed task allocation [1][3]\n- Collective mission execution without central control [1][3]\n\nSwarm intelligence allows drones to execute distributed surveillance missions, overwhelm defensive systems through numerical coordination, and adapt dynamically to changing battlefield conditions [1][4]. This technology represents a significant advancement in autonomous military capability, with potential applications in both military and civilian contexts [1][2].",
+      "scores": {
+        "cosine_similarity": 0.8656418323516846,
+        "bertscore_precision": 0.8660577535629272,
+        "bertscore_recall": 0.9290070533752441,
+        "bertscore_f1": 0.896428644657135
+      },
+      "status": "ok"
+    },
+    {
+      "id": 39,
+      "question": "What technologies underpin autonomous AI drones?",
+      "reference": "Computer vision (CNNs) for detection and tracking, SLAM for autonomous navigation and mapping, reinforcement learning for flight control, and sensor fusion combining cameras, lidar, radar, and inertial sensors.",
+      "generated": "The technologies underpinning autonomous AI drones include:\n\n1. **Machine Learning and Deep Learning**: These technologies enable drones to learn from data, improve their performance over time, and make adaptive decisions. Deep learning-based perception systems, particularly convolutional neural networks (CNNs), are used for object detection, classification, and tracking [1][3][4].\n\n2. **Simultaneous Localization and Mapping (SLAM)**: SLAM techniques allow drones to navigate autonomously by constructing internal representations of unknown environments while tracking their position within them [2][3].\n\n3. **Reinforcement Learning**: This approach optimizes flight paths and behaviors through trial-and-error learning in simulated or real environments, enhancing adaptive decision-making [3][4].\n\n4. **Sensor Fusion**: Drones integrate data from multiple sensors such as cameras, lidar, radar, and inertial sensors to build a coherent understanding of their environment, improving robustness in complex conditions [1][3].\n\n5. **Computer Vision**: Computer vision systems, especially CNNs, enable drones to interpret visual input for tasks like object recognition and tracking [1][4].\n\n6. **Swarm Intelligence**: Multiple drones can operate collectively using decentralized coordination algorithms inspired by biological systems, enabling distributed task execution, resilience, and scalability [4].\n\n7. **Real-Time Control Systems**: These systems ensure drones can operate effectively in dynamic environments by processing data and making decisions in real time [1].\n\nThese technologies collectively enable autonomous AI drones to perform tasks such as navigation, environmental mapping, surveillance, and decision-making in various applications, including civilian and military sectors [1][2][4][5].",
+      "scores": {
+        "cosine_similarity": 0.7724053859710693,
+        "bertscore_precision": 0.8140250444412231,
+        "bertscore_recall": 0.9084481596946716,
+        "bertscore_f1": 0.8586485981941223
+      },
+      "status": "ok"
+    },
+    {
+      "id": 40,
+      "question": "What are lethal autonomous weapons systems (LAWS) and what concerns do they raise?",
+      "reference": "LAWS are weapons capable of selecting and engaging targets with minimal human intervention. Concerns include loss of meaningful human control, unintended escalation, accountability gaps in international humanitarian law, and acceleration of a global AI arms race.",
+      "generated": "Lethal Autonomous Weapons Systems (LAWS) are weapons capable of selecting and engaging targets with minimal human intervention [1]. They raise several significant concerns, including:\n\n1. **Loss of meaningful human control over lethal force** [1][2][4]  \n2. **Increased risk of unintended escalation in conflict** [1][2][4][5]  \n3. **Accountability gaps in international humanitarian law** [1][3][4][5]  \n4. **Risk of proliferation of low-cost autonomous weapons** [2]  \n5. **Civilian safety in complex operational environments** [2]  \n6. **Cybersecurity vulnerabilities and system manipulation** [2]  \n7. **Fundamental alteration of the nature of armed conflict** [2][4][5]  \n8. **Acceleration of global AI arms competition** [5]  \n\nThese concerns have sparked international debates about the regulation or prohibition of fully autonomous lethal systems [2][4][5].",
+      "scores": {
+        "cosine_similarity": 0.870331883430481,
+        "bertscore_precision": 0.8272691965103149,
+        "bertscore_recall": 0.943935751914978,
+        "bertscore_f1": 0.8817601799964905
+      },
+      "status": "ok"
+    },
+    {
+      "id": 41,
+      "question": "What does 'algorithmically mediated warfare' mean, and why is AI called a 'force multiplier'?",
+      "reference": "Algorithmically mediated warfare is a shift in which computational systems increasingly influence or determine battlefield decisions. AI is a force multiplier because it enhances intelligence gathering, operational speed, and decision-making efficiency, adding cognitive and predictive capability to physical force.",
+      "generated": "'Algorithmically mediated warfare' refers to the transformation of warfare where computational systems increasingly influence or determine battlefield decisions [1][5]. This shift is characterized by the integration of AI into defense systems, enabling faster decision cycles, increased automation, and data-driven operational strategies [1]. \n\nAI is called a 'force multiplier' because it enhances intelligence gathering, operational speed, and decision-making efficiency across all branches of military activity [2]. Unlike traditional weapons systems, AI provides cognitive and predictive capabilities alongside physical force, thereby amplifying the effectiveness of military operations [2]. This makes AI a critical strategic capability in modern warfare, comparable in importance to nuclear technology, cyber warfare infrastructure, and space-based intelligence systems [1].",
+      "scores": {
+        "cosine_similarity": 0.9495521187782288,
+        "bertscore_precision": 0.89687180519104,
+        "bertscore_recall": 0.9576853513717651,
+        "bertscore_f1": 0.9262815117835999
+      },
+      "status": "ok"
+    },
+    {
+      "id": 42,
+      "question": "What does 'AI versus AI' mean in cyber conflict?",
+      "reference": "Machine learning is used both defensively (real-time intrusion detection, automated responses) and offensively (finding vulnerabilities, assisting exploitation), creating an ongoing arms race between defensive systems and AI-enhanced attack tools. Kello (2017) calls the resulting speed and complexity 'digital instability'.",
+      "generated": "The term \"AI versus AI\" in cyber conflict refers to the ongoing dynamic where artificial intelligence systems are used both offensively and defensively in cybersecurity environments. This means that AI-powered tools are employed to launch cyberattacks, while other AI systems are utilized to detect, defend against, and respond to these attacks. This creates a continuous technological arms race, as described in Document [1] and Document [2], where attackers and defenders leverage AI to outmaneuver each other, leading to increased speed, complexity, and scale of cyber conflicts.",
+      "scores": {
+        "cosine_similarity": 0.739063024520874,
+        "bertscore_precision": 0.8753006458282471,
+        "bertscore_recall": 0.8847615718841553,
+        "bertscore_f1": 0.8800056576728821
+      },
+      "status": "ok"
+    },
+    {
+      "id": 43,
+      "question": "What is the AI alignment problem?",
+      "reference": "The challenge of ensuring that advanced AI systems act in accordance with human values, intentions, and ethical principles. Misaligned systems could manipulate human behaviour, pursue goals that conflict with human interests, or cause harmful outcomes despite no malicious intent.",
+      "generated": "The AI alignment problem refers to the challenge of ensuring that advanced AI systems act in accordance with human values, intentions, and ethical principles [2][5]. If not properly aligned, AI systems could manipulate human behavior in unintended ways, pursue goals that conflict with human interests, and generate harmful or catastrophic outcomes despite no malicious intent [1][2]. This issue becomes increasingly critical as AI systems grow more capable and autonomous, making it a central focus of frontier AI safety research and policy development [1]. The alignment problem is considered one of the most important long-term concerns in artificial intelligence research [2] and a key challenge of the modern era [4][5].",
+      "scores": {
+        "cosine_similarity": 0.872307538986206,
+        "bertscore_precision": 0.9014286994934082,
+        "bertscore_recall": 0.971623957157135,
+        "bertscore_f1": 0.9352110028266907
+      },
+      "status": "ok"
+    },
+    {
+      "id": 44,
+      "question": "What is the difference between AGI and superintelligence, and what is recursive self-improvement?",
+      "reference": "AGI is AI with broad, human-level cognitive abilities across a wide range of tasks; superintelligence would exceed human intelligence in almost all domains. Recursive self-improvement is the risk that AI systems rapidly enhance their own capabilities, potentially leading to loss of human control.",
+      "generated": "According to the documents, **Artificial General Intelligence (AGI)** refers to a form of artificial intelligence that possesses broad, human-level cognitive abilities across a wide range of tasks [1][2][4]. AGI systems can learn new skills across different fields without retraining, transfer knowledge between unrelated tasks, reason, plan, and solve problems at a human level or beyond, and operate autonomously in complex environments [2][4].\n\n**Superintelligence**, on the other hand, goes beyond AGI. It describes AI systems that could potentially exceed human intelligence in almost all domains [1]. \n While AGI matches human capabilities, superintelligence surpasses them.\n\n**Recursive self-improvement** is a key concept related to both AGI and superintelligence. It refers to the ability of AI systems to rapidly enhance their own capabilities [1]. This means the AI can improve itself, leading to a cycle of increasingly faster and more significant advancements. This process is a potential risk associated with both AGI and superintelligence, as it could lead to a loss of human control over these systems [1].",
+      "scores": {
+        "cosine_similarity": 0.93186354637146,
+        "bertscore_precision": 0.8626871109008789,
+        "bertscore_recall": 0.939110517501831,
+        "bertscore_f1": 0.8992780447006226
+      },
+      "status": "ok"
+    },
+    {
+      "id": 45,
+      "question": "What is 'white-collar automation'?",
+      "reference": "The automation of jobs previously considered secure because of their intellectual nature, such as administrative and clerical work, customer service, basic programming, graphic design, and legal research and document analysis.",
+      "generated": "White-collar automation refers to the trend where jobs previously considered secure due to their intellectual nature are increasingly performed by AI systems. This includes tasks such as administrative and clerical work, customer service, software engineering, graphic design, legal research, and other knowledge-based roles [1]. The automation of these tasks is enabled by advancements in generative AI systems, which have fundamentally altered how information is created, processed, and distributed [2]. This shift has significant implications for the labor market, potentially causing disruption and requiring large-scale reskilling and adaptation across the global workforce [1].",
+      "scores": {
+        "cosine_similarity": 0.8207116723060608,
+        "bertscore_precision": 0.8734660148620605,
+        "bertscore_recall": 0.9425729513168335,
+        "bertscore_f1": 0.9067046046257019
+      },
+      "status": "ok"
+    },
+    {
+      "id": 46,
+      "question": "What are the main risks associated with deepfakes?",
+      "reference": "Deepfakes (fake videos of public figures, synthetic voice recordings, generated news content, and propaganda) threaten democratic elections, journalism and media credibility, and public trust in digital information, and enable large-scale misinformation campaigns.",
+      "generated": "The main risks associated with deepfakes, as outlined in the provided documents, include:\n\n1. **Undermining Democratic Elections and Political Processes**: Deepfakes can be used to create fake videos of public figures or synthetic voice recordings, potentially influencing political outcomes and destabilizing democratic processes [1].\n\n2. **Eroding Journalism and Media Credibility**: The proliferation of deepfakes makes it harder to verify the authenticity of media content, leading to a decline in trust in journalism and traditional media sources [1].\n\n3. **Diminishing Public Trust in Digital Information**: As deepfakes become more sophisticated, distinguishing between real and fake content becomes increasingly difficult, leading to a \"liquidity crisis of truth\" and a breakdown of trust in information [1][2][5].\n\n4. **Enabling Large-Scale Misinformation Campaigns**: Deepfakes can be used to generate fully realistic fake media and large-scale propaganda campaigns, manipulating public opinion and social behavior [1][2][4].\n\n5. **Cybersecurity Threats**: While not directly mentioned in the context of deepfakes, the broader use of AI in cybersecurity highlights how deepfakes can be weaponized by malicious actors to enhance their capabilities [1].\n\n6. **Information Collapse and Loss of Reality**: The inability to discern real from synthetic content can lead to a loss of societal cohesion and informed decision-making [2][4].\n\n7. **Copyright Infringement and Synthetic Media Proliferation**: The ease of generating photorealistic synthetic media raises concerns about authenticity, misinformation, and intellectual property rights [5].\n\nThese risks collectively highlight the potential for deepfakes to disrupt societal, political, and informational systems, emphasizing the need for robust countermeasures and public awareness.",
+      "scores": {
+        "cosine_similarity": 0.8745365738868713,
+        "bertscore_precision": 0.8202610611915588,
+        "bertscore_recall": 0.9089263081550598,
+        "bertscore_f1": 0.8623204827308655
+      },
+      "status": "ok"
+    },
+    {
+      "id": 47,
+      "question": "How does AI enhance cybersecurity threats?",
+      "reference": "It supports more sophisticated hacking, highly personalised phishing attacks, automated malware creation and distribution, and large-scale coordinated cyberattacks, which can be generated, adapted, and deployed at unprecedented speed and scale.",
+      "generated": "AI enhances cybersecurity threats by enabling more sophisticated and automated attacks. According to the documents, AI can be used to support:\n\n- **More sophisticated hacking techniques** [1]\n- **Highly personalized phishing attacks** [1]\n- **Automated malware creation and distribution** [1]\n- **Large-scale coordinated cyberattacks** [1]\n\nThese capabilities allow attackers to generate, adapt, and deploy attacks at unprecedented speed and scale, creating an ongoing technological arms race between defensive cybersecurity systems and AI-enhanced offensive tools [1]. Additionally, AI can be used to:\n\n- **Assist in offensive cyber operations and exploitation** [2]\n- **Create fake videos, synthetic voice recordings, and manipulated media narratives** [4], which can be used for phishing and social engineering attacks.\n\nThe use of AI in cybersecurity also leads to an \"AI versus AI\" dynamic, where attackers leverage AI to bypass defensive systems, further escalating the complexity and speed of cyber conflicts [2]. Overall, while AI can improve defensive capabilities, it also significantly enhances the capabilities of malicious actors [4].",
+      "scores": {
+        "cosine_similarity": 0.7452008724212646,
+        "bertscore_precision": 0.8363783359527588,
+        "bertscore_recall": 0.9282060861587524,
+        "bertscore_f1": 0.8799028992652893
+      },
+      "status": "ok"
+    },
+    {
+      "id": 48,
+      "question": "What are autonomous AI agents expected to do beyond 2026?",
+      "reference": "They perform complex multi-step tasks with minimal human supervision, making decisions, executing workflows, and adapting to new information in real time. They are expected to act as digital workers in research, software development, business operations, and personal assistance.",
+      "generated": "Beyond 2026, autonomous AI agents are expected to perform complex tasks with minimal human supervision, making decisions, executing workflows, and adapting to new information in real time [2]. They are anticipated to operate independently, collaborate with humans more naturally, and contribute directly to scientific and economic progress at scale [1]. These agents are likely to handle a wide range of domains, transitioning from tools that assist humans to systems that increasingly act on behalf of humans [1]. Specific applications may include robotics development (e.g., humanoid automation systems), end-to-end AI perception and control systems, and autonomous driving systems [5]. Additionally, they are expected to be involved in large-scale reasoning models, conversational systems, and real-time AI applications [5].",
+      "scores": {
+        "cosine_similarity": 0.6825479865074158,
+        "bertscore_precision": 0.8606852293014526,
+        "bertscore_recall": 0.9193249940872192,
+        "bertscore_f1": 0.8890392184257507
+      },
+      "status": "ok"
+    },
+    {
+      "id": 49,
+      "question": "What are brain-computer interfaces (BCIs) in the context of AI's future?",
+      "reference": "BCIs aim to establish direct communication pathways between the human brain and digital systems. If developed, they could enable direct control of devices through neural signals, enhanced human-machine communication, and cognitive augmentation, though the field is still at an early research stage.",
+      "generated": "Brain-computer interfaces (BCIs) in the context of AI's future refer to systems that aim to establish direct communication pathways between the human brain and digital systems [1]. These interfaces could enable direct control of digital devices through neural signals, enhance communication between humans and machines, and potentially provide cognitive augmentation and memory support systems [1][2]. BCIs represent a possible long-term shift in how humans interact with technology, potentially blurring the boundary between biological intelligence and artificial systems [2]. If successfully developed, they could facilitate new forms of human-AI collaboration [2].",
+      "scores": {
+        "cosine_similarity": 0.9023553133010864,
+        "bertscore_precision": 0.9065090417861938,
+        "bertscore_recall": 0.9381573796272278,
+        "bertscore_f1": 0.9220616817474365
+      },
+      "status": "ok"
+    },
+    {
+      "id": 50,
+      "question": "How is AI expected to change scientific discovery?",
+      "reference": "Future AI systems may generate hypotheses, design experiments, and discover new scientific principles rather than only analysing data. Key areas are drug discovery, physics research, climate modelling, and materials science, with AlphaFold as a landmark example.",
+      "generated": "AI is expected to significantly transform scientific discovery by actively generating hypotheses, designing experiments, and discovering new scientific principles, rather than just analyzing data [1]. Key areas where AI is anticipated to have a major impact include:\n\n- **Drug discovery**: Identifying potential new treatments and simulating molecular interactions [1][2][3][4].\n- **Physics research**: Modeling complex systems and exploring theoretical frameworks [2].\n- **Climate modeling**: Improving predictions of environmental change and extreme weather events [2].\n- **Material science**: Enabling the discovery of new substances with advanced properties [2].\n- **Protein folding prediction**: Accelerating research in understanding protein structures [3][4][5].\n\nAI systems are also increasingly used to model complex systems, such as climate prediction, and have demonstrated superhuman performance in specific domains, further highlighting their potential to accelerate scientific progress [3][4]. Examples like AlphaFold, which achieved breakthrough performance in protein structure prediction, illustrate the transformative potential of AI in scientific research [5].",
+      "scores": {
+        "cosine_similarity": 0.8936313390731812,
+        "bertscore_precision": 0.8455470204353333,
+        "bertscore_recall": 0.9275023937225342,
+        "bertscore_f1": 0.8846306204795837
+      },
+      "status": "ok"
+    }
+  ]
+}
