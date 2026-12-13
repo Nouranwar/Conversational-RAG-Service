@@ -4,7 +4,7 @@ from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from helpers.config import get_settings
 from helpers.logging_config import setup_logging
-from routes import base, data, ChunkEmbedder, search, generation
+from routes import base, data, ChunkEmbedder, search, generation, chat
 from motor.motor_asyncio import AsyncIOMotorClient
 from stores.llm.LLMFactory import LLMFactory
 from stores.vectordb.VectorDBPFactory import VectorDBPFactory
@@ -77,3 +77,4 @@ app.include_router(data.data_router)
 app.include_router(ChunkEmbedder.embedder_router)
 app.include_router(search.search_router)
 app.include_router(generation.generation_router)
+app.include_router(chat.chat_router)

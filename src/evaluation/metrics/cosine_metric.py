@@ -2,7 +2,7 @@ import numpy as np
 from sklearn.metrics.pairwise import cosine_similarity
 
 from evaluation.metrics.base_metric import BaseMetric
-from stores.llm.LLMEnums import DocumentTypeEnums
+from models.enums.LLMEnums import DocumentTypeEnums
 
 
 class CosineSimilarityMetric(BaseMetric):

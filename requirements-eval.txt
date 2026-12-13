@@ -1,0 +1,5 @@
+# only for `python -m evaluation.run` (heavy: pulls torch), not needed by the app or the image
+-r requirements.txt
+bert-score
+scikit-learn
+numpy

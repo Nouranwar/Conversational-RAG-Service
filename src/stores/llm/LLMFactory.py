@@ -1,5 +1,5 @@
 from .providers.CohereProvider import CohereProvider
-from .LLMEnums import LLMEnums
+from models.enums.LLMEnums import LLMEnums
 import logging
 
 

@@ -1,7 +1,7 @@
 import logging
 import time
 
-from stores.llm.LLMEnums import DocumentTypeEnums
+from models.enums.LLMEnums import DocumentTypeEnums
 from .BaseController import BaseController
 
 logger = logging.getLogger(__name__)

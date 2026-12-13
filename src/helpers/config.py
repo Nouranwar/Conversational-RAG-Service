@@ -46,6 +46,12 @@ class Settings(BaseSettings):
     # Chunks embedded per request (batch embedding). Cohere accepts at most 96 per request.
     EMBEDDING_BATCH_SIZE: int = 96
 
+    # ==================== Chat memory ====================
+
+    # Last messages (a question and its answer are 2) sent to the model with a new question.
+    # Use an even number; 0 turns the memory off.
+    CHAT_HISTORY_MAX_MESSAGES: int = 10
+
     # ==================== Logging ====================
 
     # DEBUG, INFO, WARNING or ERROR: level of this project's own logs

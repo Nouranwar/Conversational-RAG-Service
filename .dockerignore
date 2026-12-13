@@ -1,0 +1,13 @@
+.git
+.github
+.venv
+venv
+**/__pycache__
+**/*.pyc
+**/.env
+src/assets/files
+src/assets/database
+src/logs
+src/evaluation_reports
+src/tests
+docker

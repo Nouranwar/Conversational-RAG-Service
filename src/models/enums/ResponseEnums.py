@@ -21,5 +21,11 @@ class ResponseSignal(Enum):
     GENERATION_FAILED = "generation_failed_or_no_relevant_chunks"
     GENERATION_SUCCESS = "generation_success"
 
+    # Chat signals
+    CHAT_SUCCESS = "chat_success"
+    PROJECT_NOT_FOUND = "project_not_found"
+    CONVERSATION_NOT_FOUND = "conversation_not_found"
+    CONVERSATION_DELETED = "conversation_deleted"
+
     # Search signals
     SEARCH_SUCCESS = "search_success"
