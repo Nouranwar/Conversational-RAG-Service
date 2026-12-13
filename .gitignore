@@ -158,6 +158,7 @@ env/
 venv/
 ENV/
 env.bak/
+__pycache__/
 venv.bak/
 .venv/
 
