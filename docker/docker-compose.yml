@@ -11,7 +11,8 @@ services:
         restart: always
 
     app:
-        build: ..
+        #build: ..
+        image: ghcr.io/nouranwar/mini-rag:latest
         # or, instead of building: image: ghcr.io/<your-github-user>/<your-repo>:latest
         container_name: mini-rag
         depends_on:
