@@ -4,7 +4,7 @@
 
 A Retrieval-Augmented Generation (RAG) service built with **FastAPI**. Upload documents, index them, then ask questions and get answers grounded in your files, with citations, inside a conversation that remembers what was said before.
 
-## Features
+## Features 
 
 - **Document ingestion:** upload TXT and PDF files (duplicates are detected by hash).
 - **Chunking:** recursive character splitting, with configurable size and overlap.
