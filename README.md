@@ -1,4 +1,4 @@
-# Mini-RAG
+# Conversational-RAG-Service
 
 [![CI/CD](https://github.com/nouranwar/mini-rag/actions/workflows/ci.yml/badge.svg)](https://github.com/nouranwar/mini-rag/actions/workflows/ci.yml)
 
